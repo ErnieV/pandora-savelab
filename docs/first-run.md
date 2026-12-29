@@ -73,3 +73,5 @@ Share a redacted result using [the research record](research-record.md). Do not 
 ## 6. WillowTree handoff
 
 After verification, follow [the WillowTree integration guide](willowtree-integration.md) to stage a candidate WSG atom in a private directory and compare a local edited copy. This does not require or implement cloud writes.
+
+For the two-export redacted PS-01 procedure see [PS-01 status](ps01-status.md). The new evidence collector does not upload data or modify any save.

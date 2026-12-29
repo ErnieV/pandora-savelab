@@ -30,6 +30,12 @@ def parser() -> argparse.ArgumentParser:
     diff = sub.add_parser("diff")
     diff.add_argument("a", type=Path)
     diff.add_argument("b", type=Path)
+    check = sub.add_parser("ps01-check", help="compare two private exports and produce a redacted PS-01 report")
+    check.add_argument("first", type=Path)
+    check.add_argument("second", type=Path)
+    check.add_argument("--engine", type=Path)
+    check.add_argument("--atom-first")
+    check.add_argument("--atom-second")
     sub.add_parser("cloud-login")
     listing = sub.add_parser("cloud-list")
     listing.add_argument("--probe", action="store_true", help="probe listed titles read-only")
@@ -63,6 +69,12 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == "ps01-check":
+            from .ps01 import check_pair
+            report = check_pair(args.first,args.second,engine=args.engine,
+                                atom_first=args.atom_first,atom_second=args.atom_second)
+            print(json.dumps(report,indent=2,sort_keys=True))
+            return 0 if report["status"] == "offline-evidence-collected" else 1
         if args.command == "ui":
             from .ui import serve
             return serve(args.workspace, args.engine, args.port, not args.no_browser, config_for(args))

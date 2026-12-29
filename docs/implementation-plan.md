@@ -51,6 +51,8 @@ Recommended order: PS-01 and G1 verification are the critical path. PS-02/03 can
 
 ## PS-01 — real-save feasibility
 
+See [live PS-01 status and redacted evidence collector](ps01-status.md) for actual progress, verified historical CI evidence and the two-export procedure.
+
 Follow [first run](first-run.md) and [WillowTree handoff](willowtree-integration.md) on the user's Mac. Use a disposable character, fully quit game, let normal sync complete, discover the actual title via existing authorized read-only flow, export in a new private folder, verify hashes; repeat following a controlled in-game change. No account credentials or exported save files on GitHub.
 
 - Build the GPL .NET 10 headless engine on macOS, use existing strict inspect/roundtrip paths. Distinguish wrapper/unknown from raw WSG; stop on error.

@@ -79,4 +79,4 @@ No WillowTree executable or copyrighted game asset is vendored. The raw WSG pars
 
 ## Headless prototype update
 
-The raw parser has been ported into an independent .NET 10 console target. Linux x64 compilation (zero warnings/errors) and six synthetic tests succeeded. It supports JSON inspection and in-memory no-op roundtrip checks; no edited file or cloud writes. Follow [the native SDK setup guide](../engines/willowtree-headless/README.md). Mac CI is configured but results are not yet established.
+The raw parser has been ported into an independent .NET 10 console target. Linux x64 compilation (zero warnings/errors) and six synthetic tests succeeded. It supports JSON inspection and in-memory no-op roundtrip checks; no edited file or cloud writes. Follow [the native SDK setup guide](../engines/willowtree-headless/README.md). Historical macOS CI succeeded on synthetic fixtures; the later combined workflow cancelled its macOS job. See [PS-01 evidence](ps01-status.md).

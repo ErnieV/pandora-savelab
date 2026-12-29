@@ -27,7 +27,7 @@ dotnet build engines/willowtree-headless/WillowTree.Headless.csproj -c Release
 dotnet run --project engines/willowtree-headless/WillowTree.Headless.csproj -c Release --no-build -- self-test
 ```
 
-This targets net10.0 (portable IL; no Windows target framework). A macOS-specific build/runtime has **not yet been verified locally**. CI covers macOS, Linux, and Windows.
+This targets net10.0 (portable IL; no Windows target framework). A macOS-specific build/runtime has **not yet been verified locally**. Historical CI succeeded on macOS, Linux and Windows; the later combined workflow had a cancelled macOS job (Linux/Windows succeeded). See [PS-01 evidence](../../docs/ps01-status.md).
 
 Then, with a private raw WSG candidate previously copied by Pandora:
 

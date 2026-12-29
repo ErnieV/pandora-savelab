@@ -1,20 +1,26 @@
 name: Headless engine builds and WillowTree self-tests
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'engines/willowtree-headless/**'
       - 'engines/gibbed-headless/**'
       - '.github/workflows/headless.yml'
+      - 'src/pandora_savelab/ps01.py'
+      - 'tests/test_ps01.py'
   pull_request:
     paths:
       - 'engines/willowtree-headless/**'
       - 'engines/gibbed-headless/**'
       - '.github/workflows/headless.yml'
+      - 'src/pandora_savelab/ps01.py'
+      - 'tests/test_ps01.py'
 permissions:
   contents: read
 jobs:
   headless:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}

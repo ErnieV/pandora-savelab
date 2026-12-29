@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add PS-01 two-export redacted read-only evidence collector, owner-controlled Xbox feasibility instructions, verified historical CI record and additional synthetic tests. Real Xbox access remains unverified.
+
 - Add private SQLite catalog builder, ten local source adapters, source hashes and pinned provenance registry, search and exact native-part text matching; no game data dumps bundled.
 
 - Show source-linked special effects on recipe cards, per-component notes for five documented BL1 hybrids, and optional private user-supplied red text matched by recipe or exact same-game native reference. No bundled game localization database.
