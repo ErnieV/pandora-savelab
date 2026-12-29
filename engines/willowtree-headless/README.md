@@ -54,3 +54,7 @@ Local Linux x64 build with .NET SDK 10.0.405 succeeded with zero warnings and er
 The upstream parser uses mutable static layout counts. Invoke one input/operation per process; never expose it as a parallel shared service without refactoring. The enhanced bank and object parsing contains assumptions inherited from the fork. Unknown formats must be rejected; do not assume WSG magic alone implies validity.
 
 Next: validate against the user's legitimately extracted raw save, compare parser results against the separately installed upstream editor, document all non-identical roundtrips, add synthetic DLC and malformed-count tests, implement a structured offline edit plan only after real no-op fidelity is established. No cloud writes or modified-file generation are exposed at this stage.
+
+## Clipboard text exchange
+
+See [PS-04](../../docs/ps04-status.md) for the strict BL1 text codec and stdin-only CLI; no native save changes.

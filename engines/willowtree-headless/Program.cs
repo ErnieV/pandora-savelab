@@ -21,9 +21,19 @@ internal static class Program
                 SelfTest();
                 return 0;
             }
+            if (args.Length == 1 && args[0] == "gear-self-test")
+            {
+                Print(new { passed = GearTextCodec.SelfTest(), scope = "synthetic text exchange only", nativeItemVerified = false });
+                return 0;
+            }
+            if (args.Length == 3 && (args[0] == "gear-decode" || args[0] == "gear-encode"))
+            {
+                Print(GearTextCodec.Run(args[0], args[1], args[2]));
+                return 0;
+            }
             if (args.Length != 2 || (args[0] != "inspect" && args[0] != "roundtrip"))
             {
-                Console.Error.WriteLine("Usage: WillowTree.Headless inspect|roundtrip <raw-wsg-file> | self-test");
+                Console.Error.WriteLine("Usage: WillowTree.Headless inspect|roundtrip <raw-wsg-file> | self-test | gear-decode|gear-encode <format> <kind> (stdin) | gear-self-test");
                 return 2;
             }
             using var file = new FileStream(args[1], FileMode.Open, FileAccess.Read, FileShare.Read);
@@ -60,7 +70,7 @@ internal static class Program
             // No output save is written. Fail closed if serialization differs.
             return identical ? 0 : 1;
         }
-        catch (Exception ex) when (ex is InvalidDataException or IOException or ArgumentException or FormatException or OverflowException or InvalidOperationException or IndexOutOfRangeException)
+        catch (Exception ex) when (ex is InvalidDataException or IOException or ArgumentException or FormatException or OverflowException or InvalidOperationException or IndexOutOfRangeException or JsonException or KeyNotFoundException)
         {
             Console.Error.WriteLine("WSG inspection failed: " + ex.GetType().Name);
             return 2;

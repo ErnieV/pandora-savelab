@@ -96,6 +96,8 @@ Proposed UI/API: `GET /api/armory`, `POST /api/armory/entries`, update/remove by
 
 ## PS-04/05 — clipboard codes, catalog resolution and validation
 
+See [PS-04 BL1 clipboard codec](ps04-status.md) for the strict text exchange subset, provenance and tests. Native item validation remains a separate gate.
+
 The same Paste code/Copy code UI delegates to the selected game's codec. A user code is untrusted data; do not execute, fetch or transform across games.
 
 | Game | Source to evaluate | Required separate evidence |
