@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add source-level research, a shared game editor view model, BL1 inspection adapter, game-dependent fields/containers and read-only synthetic BL2/TPS/BL3 previews. No new native parsers or save writes.
+
 - Add offline searchable weapon recipe references with documented hybrids, Enhanced edition cautions, PC-mod-only research and god-roll source links. No executable presets.
 
 - Add local web workspace for save library, optional own-account Xbox gamerpic lookup, read-only cloud export, raw WSG inventory, and offline draft edit plans.

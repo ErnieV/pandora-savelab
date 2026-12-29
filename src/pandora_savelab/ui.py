@@ -12,7 +12,9 @@ import uuid
 import webbrowser
 from datetime import datetime, timezone
 
-from . import ui_cloud, headless
+from . import ui_cloud
+from .editor_engine import select_adapter
+from .editor_model import editor_catalog, preview_model
 from .offline import inspect_file, verify_export, atom_path, ValidationError, hash_file
 
 MAX_SAVE = 16 * 1024 * 1024
@@ -82,16 +84,16 @@ class Workspace:
     def inspect(self, key, action='inspect'):
         p, _, backup, _ = self.entry(key)
         info = inspect_file(p)
-        response = {'info': info, 'verifiedBackup': bool(backup), 'parsed': None, 'note': None}
-        if not info['signature_hint'].startswith('WSG'):
-            response['note'] = 'Unknown or wrapped format. Raw WSG is required for the headless engine.'
+        response = {'info': info, 'verifiedBackup': bool(backup), 'parsed': None, 'view': None, 'note': None}
+        adapter = select_adapter(info['signature_hint'], self.engine)
+        if adapter is None:
+            response['note'] = 'No verified adapter for this payload. BL2, TPS and BL3 are preview-only.'
             return response
         try:
-            cmd = headless.command_for(action, p, self.engine)
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30, check=False)
-            if proc.returncode not in ((0, 1) if action == 'roundtrip' else (0,)):
-                raise ValidationError('Engine could not parse this WSG variant.')
-            response['parsed'] = json.loads(proc.stdout)
+            native = adapter.inspect(p, action)
+            if action == 'inspect':
+                response['view'] = adapter.project(native)
+            response['parsed'] = native
         except (OSError, ValueError, subprocess.TimeoutExpired):
             response['note'] = 'Headless engine unavailable or format unsupported. Build .NET 10 engine and check its path.'
         return response
@@ -141,6 +143,7 @@ def handler(workspace, token):
                 if self.path == '/': data = data.replace(b'__LOCAL_TOKEN__', token.encode())
                 return self.send(200, data, mime)
             if not self.authorized(): return self.send(403, {'error': 'Local session required.'})
+            if self.path == '/api/editor-catalog': return self.send(200, editor_catalog())
             if self.path == '/api/recipes':
                 return self.send(200, files('pandora_savelab').joinpath('web', 'recipes.json').read_bytes())
             if self.path == '/api/library': return self.send(200, {'saves': workspace.library(), 'account': ui_cloud.status(), 'engine': workspace.engine.is_file()})
@@ -156,7 +159,8 @@ def handler(workspace, token):
                 if size > 65536: raise ValidationError('Request too large.')
                 body = json.loads(data or b'{}')
                 if not isinstance(body, dict): raise ValidationError('Invalid request.')
-                if self.path == '/api/profile': result = ui_cloud.profile()
+                if self.path == '/api/preview': result = preview_model(body.get('game'))
+                elif self.path == '/api/profile': result = ui_cloud.profile()
                 elif self.path == '/api/titles': result = ui_cloud.list_titles()
                 elif self.path == '/api/export':
                     root = workspace.root / 'exports' / uuid.uuid4().hex; root.mkdir(mode=0o700)

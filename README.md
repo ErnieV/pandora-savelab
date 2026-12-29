@@ -28,6 +28,8 @@ The [local UI](docs/local-ui.md) brings the save library, Xbox gamerpic lookup, 
 
 The [weapon recipe catalog](docs/weapon-recipes.md) lists documented hybrids, edition warnings, PC-mod research and god-roll references in the UI. No executable presets or Xbox compatibility are claimed.
 
+The [universal editor design](docs/universal-editor.md) now uses a shared view model across BL1, BL2, The Pre-Sequel, and BL3. Only BL1 has a wired parser; the other games are synthetic previews.
+
 See [documentation index](docs/README.md), [roadmap](docs/roadmap.md) and [contributor / agent guidance](AGENTS.md).
 
 ## Project goals

@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const token=document.querySelector('meta[name=pandora-token]').content;
-const state={saves:[],selected:null,data:null,kind:'weapons',index:null,example:false,busy:false};
+const state={saves:[],selected:null,data:null,kind:'weapons',index:null,example:false,busy:false,catalog:null};
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n};
 const show=(n,visible)=>n.classList.toggle('hidden',!visible);
 const format=n=>Number.isFinite(n)?n.toLocaleString('en-US'):'—';
@@ -30,14 +30,64 @@ function renderRecipes(){
 }
 $('recipeNav').onclick=()=>task($('refresh'),async()=>{const r=await api('recipes');recipes=r.entries;show($('recipePanel'),true);show($('workspace'),false);show($('cloudPanel'),false);$('recipeNav').classList.add('active');$('libraryNav').classList.remove('active');$('cloudNav').classList.remove('active');renderRecipes()});
 $('recipeSearch').oninput=renderRecipes;$('recipeFilter').onchange=renderRecipes;
-async function openSave(s){const r=await api('inspect',{id:s.id});state.selected=s.id;state.example=false;state.data=r.parsed;state.kind='weapons';state.index=null;show($('empty'),false);navigate(false);renderSaves();$('crumb').textContent=s.name;$('source').textContent=s.source;$('character').textContent=r.parsed?.character?.name||s.name;$('subtitle').textContent=r.parsed? (r.parsed.character.class||'Character')+' · WSG revision '+r.parsed.revision+' · '+r.parsed.byteOrder:r.info.signature_hint;$('saveStatus').textContent=r.verifiedBackup?'Backup verified':'Local original';show($('roundtrip'),!!r.parsed);renderData();if(r.note)notice(r.note,true)}
-function renderData(){const d=state.data;show($('metrics'),!!d);show($('detail'),!!d);if(!d)return;const c=d.character||{};for(const key of ['level','cash','experience'])$(key).textContent=format(c[key]);$('backpack').textContent=format(c.backpackSize);for(const k of ['weapons','items','bank'])$(k+'Count').textContent=(d[k]||[]).length;$('search').value='';renderItems();renderInspector()}
-function itemName(item,i){const parts=item.parts||[];return parts.find(p=>p&&p!=='None')||'Record '+(i+1)}
-function renderItems(){const d=state.data;if(!d)return;const all=d[state.kind]||[],query=$('search').value.toLowerCase(),list=$('items');list.replaceChildren();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.kind===state.kind));$('inventoryCount').textContent=all.length+' '+state.kind;
- for(let i=0;i<all.length;i++){const item=all[i],name=itemName(item,i);if(query&&!([...(item.parts||[]),item.level,item.quality].join(' ').toLowerCase().includes(query)))continue;const row=el('button','item-row'+(i===state.index?' selected':''));const cell=el('div');const title=el('strong','',name);title.prepend(el('span','item-icon',state.kind==='weapons'?'✦':'◈'));cell.append(title,el('small','',((item.parts||[]).length)+' parts · '+(state.example?'Synthetic example':'Raw record '+(i+1))));row.append(cell,el('span','',format(item.level)),el('span','',format(item.quality)));row.onclick=()=>{state.index=i;renderItems();renderInspector()};list.append(row)}
- if(!list.children.length)list.append(el('div','no-results','No matching records.'))}
-function renderInspector(){const panel=$('itemDetail');panel.replaceChildren();const item=state.data?.[state.kind]?.[state.index];if(!item){panel.className='inspector-empty';panel.textContent='Select an item to inspect its parts and plan an offline change.';$('itemSubtitle').textContent='Select an inventory item';return}panel.className='item-body';$('itemSubtitle').textContent='Record '+(state.index+1)+' · '+state.kind;const title=el('div','item-title');title.append(el('span','item-icon','◈'),el('strong','',itemName(item,state.index)));panel.append(title,el('p','', 'Part references'));const parts=el('div','parts');(item.parts||[]).forEach((p,i)=>{const row=el('div','part');row.append(el('span','',String(i+1).padStart(2,'0')),el('span','',p));parts.append(row)});panel.append(parts,el('p','', 'Proposed properties'));const fields=el('div','fields'), inputs={};for(const k of ['level','quality']){const label=el('label','',k==='level'?'Required level':'Raw quality');const input=el('input');input.type='number';input.min='0';input.max='32767';input.value=Number.isInteger(item[k])?item[k]:0;inputs[k]=input;label.append(input);fields.append(label)}panel.append(fields);const save=el('button','button primary','Save edit plan');save.onclick=()=>task(save,async()=>{if(state.example){notice('Sample only — import a real parsed save to store a private edit plan.');return}if(!inputs.level.checkValidity()||!inputs.quality.checkValidity())throw Error('Use valid nonnegative values.');const r=await api('draft',{id:state.selected,kind:state.kind,index:state.index,fields:{level:Number(inputs.level.value),quality:Number(inputs.quality.value)}});notice('Draft saved locally. Original save unchanged. No modified save or cloud upload was generated.')});panel.append(save,el('p','small','Draft only. The parser does not yet write modified saves. Values are raw format fields, not validated game stats.'))}
-function demo(){navigate(false);state.selected=null;state.example=true;state.kind='weapons';state.index=0;const weapon=(name,level,quality,parts)=>({parts:[name,...parts],level,quality});state.data={character:{name:'Sample character',class:'Synthetic class',level:12,cash:1200,backpackSize:12,experience:42},weapons:[weapon('Sample rifle',12,3,['Synthetic.Receiver','Synthetic.Barrel','Synthetic.Stock','Synthetic.Sight']),weapon('Sample revolver',8,2,['Synthetic.Receiver','Synthetic.Grip','Synthetic.Sight']),weapon('Sample launcher',10,4,['Synthetic.Frame','Synthetic.Barrel']),weapon('Sample shotgun',9,1,['Synthetic.Receiver','Synthetic.Stock'])],items:[weapon('Sample shield',9,2,['Synthetic.Core','Synthetic.Casing']),weapon('Sample mod',8,3,['Synthetic.Module'])],bank:[weapon('Sample stored rifle',10,2,['Synthetic.Receiver','Synthetic.Sight'])]};$('source').textContent='SYNTHETIC PREVIEW';$('character').textContent='Sample character';$('subtitle').textContent='Synthetic class · preview data, not your Xbox account';$('saveStatus').textContent='Demo · no real save';$('crumb').textContent='Sample data';show($('empty'),false);show($('roundtrip'),false);renderSaves();renderData();notice('')}
+async function openSave(s){
+ const r=await api('inspect',{id:s.id});state.selected=s.id;state.example=false;state.data=r.view;state.kind='weapons';state.index=null;show($('empty'),false);show($('previewSelector'),false);navigate(false);renderSaves();
+ $('crumb').textContent=s.name;$('source').textContent=r.view?r.view.game.label+' · '+s.source:s.source;
+ $('character').textContent=r.view?.character?.name||s.name;
+ $('subtitle').textContent=r.view?(r.view.character.class||'Character')+' · '+r.view.game.state:r.info.signature_hint;
+ $('saveStatus').textContent=r.verifiedBackup?'Backup verified':'Local original';show($('roundtrip'),!!r.view?.game.capabilities.roundtrip);
+ renderData();if(r.note)notice(r.note,true)
+}
+const display=v=>v===null||v===undefined?'—':typeof v==='number'?format(v):String(v);
+const containerNames={weapons:'Weapons',items:'Items',bank:'Bank',sharedBank:'Shared bank',lostLoot:'Lost loot'};
+function renderData(){
+ const d=state.data;show($('metrics'),!!d);show($('detail'),!!d);show($('gameProperties'),!!d);if(!d)return;
+ const c=d.character||{};for(const key of ['level','cash','experience'])$(key).textContent=format(c[key]);$('backpack').textContent=format(c.backpackSize);
+ const props=$('gameProperties');props.replaceChildren();
+ for(const f of d.game.characterFields){if(c[f.key]!==undefined&&c[f.key]!==null){const chip=el('div','property-chip');chip.append(el('span','',f.label),el('strong','',display(c[f.key])));props.append(chip)}}
+ show(props,!!props.children.length);
+ const tabs=$('inventoryTabs');tabs.replaceChildren();
+ for(const k of d.game.containers){const b=el('button',k===state.kind?'active':'',containerNames[k]);b.dataset.kind=k;b.setAttribute('role','tab');b.setAttribute('aria-selected',String(k===state.kind));b.append(el('span','',(d.containers[k]||[]).length));b.onclick=()=>{state.kind=k;state.index=null;renderItems();renderInspector()};tabs.append(b)}
+ const secondary=d.game.itemFields.find(f=>f.key===d.game.secondaryColumn);$('secondaryColumn').textContent=secondary?.label||'—';
+ $('inspectorMode').textContent=d.game.capabilities.draft?'DRAFT':'READ ONLY';$('search').value='';renderItems();renderInspector();
+}
+function renderItems(){
+ const d=state.data;if(!d)return;const all=d.containers[state.kind]||[],query=$('search').value.toLowerCase(),list=$('items');list.replaceChildren();
+ document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('active',b.dataset.kind===state.kind);b.setAttribute('aria-selected',String(b.dataset.kind===state.kind))});
+ $('inventoryCount').textContent=all.length+' records · '+(all[0]?.ref.document==='profile'?'Profile document':'Character document');
+ for(let i=0;i<all.length;i++){const item=all[i],a=item.attributes;
+  if(query&&!([item.name,...item.parts.map(p=>p.reference),...Object.values(a)].join(' ').toLowerCase().includes(query)))continue;
+  const row=el('button','item-row'+(i===state.index?' selected':''));const cell=el('div');const title=el('strong','',item.name);
+  title.prepend(el('span','item-icon',state.kind==='weapons'?'✦':'◈'));cell.append(title,el('small','',item.parts.length+' parts · '+(state.example?'Synthetic example':'Native record '+(item.ref.nativeIndex+1))));
+  row.append(cell,el('span','',display(a.level)),el('span','',display(a[d.game.secondaryColumn])));row.onclick=()=>{state.index=i;renderItems();renderInspector()};list.append(row)
+ }
+ if(!list.children.length)list.append(el('div','no-results','No matching records.'));
+}
+function renderInspector(){
+ const panel=$('itemDetail');panel.replaceChildren();const d=state.data,item=d?.containers[state.kind]?.[state.index];
+ if(!item){panel.className='inspector-empty';panel.textContent='Select an inventory item to inspect its fields and components.';$('itemSubtitle').textContent='Select an inventory item';return}
+ panel.className='item-body';$('itemSubtitle').textContent=(item.ref.document==='profile'?'Profile':'Character')+' · record '+(item.ref.nativeIndex+1);
+ const title=el('div','item-title');title.append(el('span','item-icon','◈'),el('strong','',item.name));panel.append(title,el('p','','Part references'));
+ const parts=el('div','parts');for(const p of item.parts){const row=el('div','part');row.append(el('span','',p.label),el('span','',p.reference??'—'));parts.append(row)}panel.append(parts,el('p','','Properties'));
+ const fields=el('div','fields'),inputs={};
+ for(const f of d.game.itemFields){const label=el('label','',f.label),value=item.attributes[f.key];
+  if(f.mode==='draft'&&d.game.capabilities.draft&&Number.isInteger(value)){const input=el('input');input.type='number';input.min=String(f.min);input.max=String(f.max);input.value=value;inputs[f.key]=input;label.append(input)}
+  else{label.append(el('strong','field-value',display(value)))}
+  fields.append(label)
+ }panel.append(fields);
+ if(Object.keys(inputs).length){const save=el('button','button primary','Save edit plan');save.onclick=()=>task(save,async()=>{if(!Object.values(inputs).every(input=>input.checkValidity()&&input.value!==''))throw Error('Use valid nonnegative values.');const proposed=Object.fromEntries(Object.entries(inputs).map(([k,input])=>[k,Number(input.value)]));await api('draft',{id:state.selected,kind:item.ref.container,index:item.ref.nativeIndex,fields:proposed});notice('Draft saved locally. Original save unchanged. No modified save or cloud upload was generated.')});panel.append(save)}
+ panel.append(el('p','small',d.preview?'Synthetic preview. No game parser or write operation is used.': 'Draft only. Raw format fields are not validated game stats. No modified save is written.'));
+}
+async function demo(game='bl1'){
+ if(typeof game!=='string')game='bl1';
+ await task($('refresh'),async()=>{
+  if(!state.catalog){state.catalog=await api('editor-catalog');const selector=$('previewGame');selector.replaceChildren();for(const g of state.catalog.games){const o=el('option','',g.label);o.value=g.id;selector.append(o)}}
+  const view=await api('preview',{game});navigate(false);state.selected=null;state.example=true;state.kind='weapons';state.index=0;state.data=view;
+  $('previewGame').value=game;show($('previewSelector'),true);$('source').textContent=view.game.label+' · SYNTHETIC PREVIEW';$('character').textContent=view.character.name;
+  $('subtitle').textContent=view.game.engine+' · '+view.game.state;$('saveStatus').textContent='Demo · no real save';$('crumb').textContent='Game preview';show($('empty'),false);show($('roundtrip'),false);renderSaves();renderData();notice('')
+ })
+}
+$('previewGame').onchange=()=>demo($('previewGame').value);
 $('refresh').onclick=()=>task($('refresh'),refresh);
 $('profile').onclick=()=>task($('profile'),async()=>{const p=await api('profile',{});account(p);if(p.note)notice(p.note)});
 $('libraryNav').onclick=()=>navigate(false);$('cloudNav').onclick=()=>navigate(true);
@@ -45,5 +95,5 @@ $('importFile').onchange=()=>{const f=$('importFile').files[0];if(!f)return;task
 $('discover').onclick=()=>task($('discover'),async()=>{const games=await api('titles',{});const box=$('titles');box.replaceChildren();if(!games.length)box.append(el('p','callout','No Borderlands titles found.'));for(const g of games){const row=el('div','game-row'),desc=el('div');desc.append(el('strong','',g.name),el('p','',g.devices.join(' · ')||'Platform not confirmed'));const b=el('button','button secondary',g.available?'Download backup':'Unavailable');b.disabled=!g.available;b.onclick=()=>task(b,async()=>{const r=await api('export',{id:g.id});await refresh();navigate(false);notice('Cloud export status: '+r.status+'. Choose a downloaded payload in the library.')});row.append(desc,b);box.append(row)}});
 $('roundtrip').onclick=()=>task($('roundtrip'),async()=>{const r=await api('roundtrip',{id:state.selected});notice(r.parsed?(r.parsed.identical?'Roundtrip is byte-identical. No file was written.':'Roundtrip differs. Do not edit or restore this save.'):(r.note||'No result.'),!r.parsed?.identical)});
 $('demo').onclick=demo;$('emptyDemo').onclick=demo;
-$('search').oninput=renderItems;document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{state.kind=b.dataset.kind;state.index=null;renderItems();renderInspector()});
+$('search').oninput=renderItems;
 refresh().catch(e=>notice(e.message,true));

@@ -12,6 +12,11 @@
 
 All payloads remain on the user's machine and outside Git. A new export directory is required. The wrapper does not certify installed dependency integrity; install only the reviewed pinned revision in an isolated environment.
 
+- editor_engine.py: read-only per-game adapter boundary, currently only raw WSG.
+- editor_model.py: versioned display projection and capabilities; BL2/TPS/BL3 synthetic previews.
+
+See [universal editor design](universal-editor.md) for the source audit and native write contract. The display model is intentionally not a save serialization schema.
+
 ## Future layers
 
 1. Read-only storage provider interface returning metadata and streamed bytes, independent of any game.

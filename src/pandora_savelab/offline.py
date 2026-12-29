@@ -28,6 +28,8 @@ def hash_file(path: Path) -> tuple[str, int]:
 
 def signature(head: bytes) -> str:
     # These are format hints only, not a Borderlands parser.
+    if head.startswith(b"GVAS"):
+        return "GVAS (Unreal save candidate; game unconfirmed)"
     if head.startswith(b"WSG"):
         return "WSG (possible Borderlands classic save)"
     if head.startswith((b"CON ", b"LIVE", b"PIRS")):

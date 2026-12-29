@@ -29,6 +29,10 @@ It opens a browser automatically; use --no-browser to only print the local URL. 
 - Select an item and enter intended raw level/quality values. **Save edit plan** records a local JSON draft, original payload hash, record index and before/proposed values. It does not create edited binary saves, validate in-game item combinations or write cloud state. Draft file lives under the private workspace's drafts directory.
 - Preview synthetic data without importing a save; all sample items are invented placeholders and the sample does not create a draft.
 
+## Multi-game preview
+
+Choose Explore sample data, then select Borderlands 1, 2, The Pre-Sequel or 3. The same screens render different fields and containers from the common model. BL3 shows profile-owned bank and lost loot separately. All sample data is synthetic, all preview writes are disabled, and only BL1 raw WSG is wired to inspect actual saves. See [universal editor](universal-editor.md).
+
 ## Weapon recipes
 
 Open Weapon recipes to search the bundled reference catalog by name or component and filter by evidence type. It is read-only and available without a save or account. Source links open externally only when selected. The recipes cannot be applied to an inventory until exact part IDs and console compatibility are verified. See [recipe research](weapon-recipes.md).

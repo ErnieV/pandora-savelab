@@ -62,6 +62,8 @@ Only proceed if supported and permitted write access is confirmed. Never force a
 ### Phase 5 — Optional weapon workshop
 
 - [x] Local save manager and inventory inspector with synthetic preview and draft-only edit plans.
+- [x] Shared presentation model and game-specific field descriptors with BL1 adapter and synthetic BL2/TPS/BL3 samples.
+- [ ] Audit, pin, build and test remaining adapters separately; see [universal editor](universal-editor.md).
 
 - [ ] Local character and inventory browser.
 - [ ] Search and filter items by their game properties.

@@ -9,6 +9,7 @@
 - [Security and privacy](security.md): account, cloud, public repo and data-handling rules.
 - [Testing](testing.md): offline regression and future controlled tests.
 - [WillowTree integration](willowtree-integration.md): external editor handoff, GPL boundary and headless backend roadmap.
+- [Universal editor design and source audit](universal-editor.md): per-game engines, shared fields, profiles and future write contract.
 - [Weapon recipe research](weapon-recipes.md): searchable hybrid and god-roll catalog with edition caveats.
 - [Weapon workshop](weapon-workshop.md): future local item editing design.
 - [Public issue template](research-record.md): how to share redacted test results.
