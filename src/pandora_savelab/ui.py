@@ -141,6 +141,8 @@ def handler(workspace, token):
                 if self.path == '/': data = data.replace(b'__LOCAL_TOKEN__', token.encode())
                 return self.send(200, data, mime)
             if not self.authorized(): return self.send(403, {'error': 'Local session required.'})
+            if self.path == '/api/recipes':
+                return self.send(200, files('pandora_savelab').joinpath('web', 'recipes.json').read_bytes())
             if self.path == '/api/library': return self.send(200, {'saves': workspace.library(), 'account': ui_cloud.status(), 'engine': workspace.engine.is_file()})
             return self.send(404, {'error': 'Not found.'})
         def do_POST(self):

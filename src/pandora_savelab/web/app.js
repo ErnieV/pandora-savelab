@@ -15,7 +15,21 @@ async function task(button,fn){if(state.busy)return;state.busy=true;const origin
 function account(a){$('gamertag').textContent=a.gamertag||'Local account';$('accountStatus').textContent=a.state==='connected'?'Xbox session available':a.state==='expired'?'Sign-in expired':'Offline workspace';$('avatar').replaceChildren();if(a.avatar){const image=el('img');image.alt='Xbox gamerpic';image.referrerPolicy='no-referrer';image.src=a.avatar;image.addEventListener('error',()=>{$('avatar').replaceChildren('X')});$('avatar').append(image)}else $('avatar').textContent=(a.gamertag||'X').slice(0,1).toUpperCase()}
 async function refresh(){const r=await api('library');state.saves=r.saves;if(!$('avatar').querySelector('img'))account(r.account);$('engineStatus').innerHTML=' <i></i> '+(r.engine?'Engine file available':'Engine not built');$('engineStatus').classList.toggle('ready',r.engine);renderSaves()}
 function renderSaves(){const list=$('saveList');list.replaceChildren();$('saveCount').textContent=state.saves.length;for(const s of state.saves){const b=el('button','save-card'+(state.selected===s.id?' selected':''));b.append(el('strong','',s.name),el('small','',s.source+' · '+Math.ceil(s.bytes/1024)+' KB'));b.onclick=()=>task(b,()=>openSave(s));list.append(b)}if(!state.saves.length)list.append(el('div','small','No imported saves yet.'))}
-function navigate(cloud){show($('cloudPanel'),cloud);show($('workspace'),!cloud);$('cloudNav').classList.toggle('active',cloud);$('libraryNav').classList.toggle('active',!cloud)}
+function navigate(cloud){show($('recipePanel'),false);$('recipeNav').classList.remove('active');show($('cloudPanel'),cloud);show($('workspace'),!cloud);$('cloudNav').classList.toggle('active',cloud);$('libraryNav').classList.toggle('active',!cloud)}
+const recipeLabels={'documented':'Documented hybrid','reference':'God-roll reference','edition-warning':'Edition warning','mod-only':'PC mod only'};
+let recipes=[];
+function renderRecipes(){
+ const query=$('recipeSearch').value.toLowerCase(),filter=$('recipeFilter').value,box=$('recipeList');box.replaceChildren();
+ const visible=recipes.filter(r=>(filter==='all'||r.status===filter)&&[r.name,r.base,r.donor,r.slot,r.effect].join(' ').toLowerCase().includes(query));
+ $('recipeCount').textContent=visible.length+' references';
+ for(const r of visible){
+  const card=el('article','panel recipe-card');card.append(el('span','recipe-tag '+r.status,recipeLabels[r.status]),el('h2','',r.name),el('p','recipe-parts',r.donor?r.base+' + '+r.donor+' · '+r.slot:r.base),el('p','',r.effect),el('p','small','Series S: unverified'));
+  const links=el('div','recipe-links');for(const [i,url] of r.sources.entries()){const a=el('a','',r.sources.length===1?'Source':'Source '+(i+1));a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}card.append(links);box.append(card);
+ }
+ if(!visible.length)box.append(el('p','no-results','No matching recipes.'));
+}
+$('recipeNav').onclick=()=>task($('refresh'),async()=>{const r=await api('recipes');recipes=r.entries;show($('recipePanel'),true);show($('workspace'),false);show($('cloudPanel'),false);$('recipeNav').classList.add('active');$('libraryNav').classList.remove('active');$('cloudNav').classList.remove('active');renderRecipes()});
+$('recipeSearch').oninput=renderRecipes;$('recipeFilter').onchange=renderRecipes;
 async function openSave(s){const r=await api('inspect',{id:s.id});state.selected=s.id;state.example=false;state.data=r.parsed;state.kind='weapons';state.index=null;show($('empty'),false);navigate(false);renderSaves();$('crumb').textContent=s.name;$('source').textContent=s.source;$('character').textContent=r.parsed?.character?.name||s.name;$('subtitle').textContent=r.parsed? (r.parsed.character.class||'Character')+' · WSG revision '+r.parsed.revision+' · '+r.parsed.byteOrder:r.info.signature_hint;$('saveStatus').textContent=r.verifiedBackup?'Backup verified':'Local original';show($('roundtrip'),!!r.parsed);renderData();if(r.note)notice(r.note,true)}
 function renderData(){const d=state.data;show($('metrics'),!!d);show($('detail'),!!d);if(!d)return;const c=d.character||{};for(const key of ['level','cash','experience'])$(key).textContent=format(c[key]);$('backpack').textContent=format(c.backpackSize);for(const k of ['weapons','items','bank'])$(k+'Count').textContent=(d[k]||[]).length;$('search').value='';renderItems();renderInspector()}
 function itemName(item,i){const parts=item.parts||[];return parts.find(p=>p&&p!=='None')||'Record '+(i+1)}

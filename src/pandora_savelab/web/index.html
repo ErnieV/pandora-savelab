@@ -5,7 +5,7 @@
 <aside class="sidebar">
  <div class="brand"><div class="logo">P<span>.</span></div><div>PANDORA<small>SAVE LAB</small></div></div>
  <div class="account"><div class="avatar" id="avatar">X</div><div class="account-text"><strong id="gamertag">Local account</strong><small id="accountStatus">Offline workspace</small></div><button id="profile" class="icon-btn" title="Refresh Xbox profile" aria-label="Refresh Xbox profile">↻</button></div>
- <nav><button class="nav active" id="libraryNav"><span>▤</span> Save library</button><button class="nav" id="cloudNav"><span>☁</span> Xbox cloud</button></nav>
+ <nav><button class="nav active" id="libraryNav"><span>▤</span> Save library</button><button class="nav" id="cloudNav"><span>☁</span> Xbox cloud</button><button class="nav" id="recipeNav"><span>✦</span> Weapon recipes</button></nav>
  <div class="section-label">YOUR SAVES <span id="saveCount">0</span></div>
  <div id="saveList" class="saves"></div>
  <label class="import button secondary">＋ Import save<input type="file" id="importFile" accept=".sav,.bin,application/octet-stream"></label>
@@ -14,6 +14,12 @@
 <main>
 <header><div class="breadcrumb">Save library <span> / </span><span id="crumb">Overview</span></div><div class="top-actions"><span class="status" id="engineStatus"><i></i> Engine status</span><button class="button secondary" id="refresh">Refresh</button></div></header>
 <div id="cloudPanel" class="cloud-panel hidden"><div class="panel-heading"><div><h2>Xbox cloud</h2><p>Discover Borderlands saves on your signed-in account.</p></div><button class="button primary" id="discover">Find games</button></div><div id="cloudHint" class="callout">Sign in locally using <code>pandora cloud-login</code>, then refresh your Xbox profile. Cloud exports never change your console saves.</div><div id="titles"></div></div>
+<section id="recipePanel" class="hidden recipe-panel">
+<div class="hero"><div><div class="eyebrow">BORDERLANDS 1</div><h1>Weapon recipes</h1><p>Documented hybrids and god-roll references.</p></div></div>
+<div class="callout">Research only. No raw part IDs, binary changes or Series S compatibility have been verified. Mod-only combinations are not console presets.</div>
+<div class="recipe-controls"><input id="recipeSearch" type="search" placeholder="Search weapon or component…" aria-label="Search recipes"><select id="recipeFilter" aria-label="Recipe category"><option value="all">All references</option><option value="documented">Documented hybrids</option><option value="reference">God-roll references</option><option value="edition-warning">Edition warnings</option><option value="mod-only">PC mod research</option></select></div>
+<p id="recipeCount" role="status"></p><div id="recipeList" class="recipe-grid"></div>
+</section>
 <section id="workspace">
 <div class="hero"><div><div class="eyebrow" id="source">LOCAL WORKSPACE</div><h1 id="character">Save library</h1><p id="subtitle">Import a save or discover your Xbox cloud backups.</p></div><div class="hero-actions"><button class="button secondary hidden" id="roundtrip">Test roundtrip</button><span class="pill" id="saveStatus">No save selected</span></div></div>
 <div class="metrics hidden" id="metrics"><div><span>LEVEL</span><strong id="level">—</strong></div><div><span>CASH</span><strong id="cash">—</strong></div><div><span>BACKPACK</span><strong id="backpack">—</strong></div><div><span>EXPERIENCE</span><strong id="experience">—</strong></div></div>

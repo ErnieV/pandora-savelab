@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add offline searchable weapon recipe references with documented hybrids, Enhanced edition cautions, PC-mod-only research and god-roll source links. No executable presets.
+
 - Add local web workspace for save library, optional own-account Xbox gamerpic lookup, read-only cloud export, raw WSG inventory, and offline draft edit plans.
 
 - Isolate WillowTree Enhanced raw parser/serializer into standalone GPL .NET 10 executable; add JSON inspect, in-memory roundtrip checks, synthetic fixtures, macOS/Linux/Windows CI and optional Python subprocess adapter.

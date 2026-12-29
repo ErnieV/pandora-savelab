@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "ajax-ogre",
+      "name": "Ajax Ogre",
+      "category": "hybrid",
+      "base": "Ajax’s Spear",
+      "donor": "Ogre",
+      "slot": "Accessory",
+      "effect": "Explosive assault rifle with the special Ajax barrel and Ogre bonuses.",
+      "status": "documented",
+      "sources": [
+        "https://www.lootlemon.com/weapon/ogre-bl1",
+        "https://www.lootlemon.com/weapon/ajaxs-spear-bl1"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "nemesis-invader",
+      "name": "Nemesis Invader",
+      "category": "hybrid",
+      "base": "Nemesis",
+      "donor": "Invader",
+      "slot": "Sight",
+      "effect": "Shock and occasional corrosive projectiles, with magazine burst while aiming. Look for 4.7× zoom.",
+      "status": "documented",
+      "sources": [
+        "https://www.lootlemon.com/weapon/nemesis-bl1",
+        "https://www.lootlemon.com/weapon/invader-bl1"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "cyclops-power",
+      "name": "Cyclops’ Power",
+      "category": "hybrid",
+      "base": "Kyros’ Power",
+      "donor": "Cyclops",
+      "slot": "Sight",
+      "effect": "Long-range optic and a health-restoring transfusion effect. Look for 3.2× zoom.",
+      "status": "documented",
+      "sources": [
+        "https://www.lootlemon.com/weapon/cyclops-bl1"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "reavers-penetrator",
+      "name": "Reaver’s Penetrator",
+      "category": "hybrid",
+      "base": "Reaver’s Edge",
+      "donor": "Penetrator",
+      "slot": "Barrel",
+      "effect": "Converts the sniper into a fully automatic variant.",
+      "status": "documented",
+      "sources": [
+        "https://www.lootlemon.com/weapon/reavers-edge-bl1",
+        "https://www.lootlemon.com/weapon/penetrator-bl1"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "boom-fire",
+      "name": "Boom Fire",
+      "category": "hybrid",
+      "base": "Boom Stick",
+      "donor": "Friendly Fire",
+      "slot": "Accessory",
+      "effect": "Unusual rocket-burst shotgun with the Friendly Fire accessory.",
+      "status": "documented",
+      "sources": [
+        "https://www.lootlemon.com/weapon/boom-stick-bl1",
+        "https://www.lootlemon.com/weapon/friendly-fire-bl1"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "dove-hornet",
+      "name": "Dove Hornet",
+      "category": "hybrid",
+      "base": "The Dove",
+      "donor": "Hornet",
+      "slot": "Unmapped",
+      "effect": "Classic hybrid; PC mod documentation reports restoration in Enhanced. Do not assume it survives an Enhanced reload.",
+      "status": "edition-warning",
+      "sources": [
+        "https://www.lootlemon.com/weapon/hornet-bl1",
+        "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "knoxx-gold-gemini",
+      "name": "Knoxx’s Gold Gemini",
+      "category": "hybrid",
+      "base": "Knoxx’s Gold",
+      "donor": "Gemini",
+      "slot": "Unmapped",
+      "effect": "Listed by a PC mod as a combination blocked from normal spawning; it may be removed on reload without the mod. Not a console preset.",
+      "status": "mod-only",
+      "sources": [
+        "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "lady-finger-invader",
+      "name": "Lady Finger Invader",
+      "category": "hybrid",
+      "base": "Lady Finger",
+      "donor": "Invader",
+      "slot": "Unmapped",
+      "effect": "Listed by a PC mod as a combination blocked from normal spawning; it may be removed on reload without the mod. Not a console preset.",
+      "status": "mod-only",
+      "sources": [
+        "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "athenas-wisdom-invader",
+      "name": "Athena’s Wisdom Invader",
+      "category": "hybrid",
+      "base": "Athena’s Wisdom",
+      "donor": "Invader",
+      "slot": "Unmapped",
+      "effect": "Listed by a PC mod as a combination blocked from normal spawning; it may be removed on reload without the mod. Not a console preset.",
+      "status": "mod-only",
+      "sources": [
+        "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "typhoon-wildcat",
+      "name": "Typhoon Wildcat",
+      "category": "hybrid",
+      "base": "Typhoon",
+      "donor": "Wildcat",
+      "slot": "Unmapped",
+      "effect": "Listed by a PC mod as a combination blocked from normal spawning; it may be removed on reload without the mod. Not a console preset.",
+      "status": "mod-only",
+      "sources": [
+        "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "chopper-revolution",
+      "name": "Chopper Revolution",
+      "category": "hybrid",
+      "base": "Chopper",
+      "donor": "Revolution",
+      "slot": "Unmapped",
+      "effect": "Listed by a PC mod as a combination blocked from normal spawning; it may be removed on reload without the mod. Not a console preset.",
+      "status": "mod-only",
+      "sources": [
+        "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "jackal-bulldog",
+      "name": "Jackal Bulldog",
+      "category": "hybrid",
+      "base": "Jackal",
+      "donor": "Bulldog",
+      "slot": "Unmapped",
+      "effect": "Listed by a PC mod as a combination blocked from normal spawning; it may be removed on reload without the mod. Not a console preset.",
+      "status": "mod-only",
+      "sources": [
+        "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "avenger-guardian",
+      "name": "Avenger Guardian",
+      "category": "hybrid",
+      "base": "Avenger",
+      "donor": "Guardian",
+      "slot": "Unmapped",
+      "effect": "Listed by a PC mod as a combination blocked from normal spawning; it may be removed on reload without the mod. Not a console preset.",
+      "status": "mod-only",
+      "sources": [
+        "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "bessie-skullmasher",
+      "name": "Bessie Skullmasher",
+      "category": "hybrid",
+      "base": "Bessie",
+      "donor": "Skullmasher",
+      "slot": "Unmapped",
+      "effect": "Listed by a PC mod as a combination blocked from normal spawning; it may be removed on reload without the mod. Not a console preset.",
+      "status": "mod-only",
+      "sources": [
+        "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "ogre-godroll",
+      "name": "Ogre · God-roll reference",
+      "category": "god-roll",
+      "base": "Ogre",
+      "donor": null,
+      "slot": "Unmapped",
+      "effect": "High-damage explosive assault rifle; compare damage, accuracy and fire rate.",
+      "status": "reference",
+      "sources": [
+        "https://www.lootlemon.com/weapon/ogre-bl1"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "nemesis-godroll",
+      "name": "Nemesis · God-roll reference",
+      "category": "god-roll",
+      "base": "Nemesis",
+      "donor": null,
+      "slot": "Unmapped",
+      "effect": "Pearlescent elemental pistol; compare damage and elemental performance.",
+      "status": "reference",
+      "sources": [
+        "https://www.lootlemon.com/weapon/nemesis-bl1"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "cyclops-godroll",
+      "name": "Cyclops · God-roll reference",
+      "category": "god-roll",
+      "base": "Cyclops",
+      "donor": null,
+      "slot": "Unmapped",
+      "effect": "Long-range legendary sniper; compare critical damage and handling.",
+      "status": "reference",
+      "sources": [
+        "https://www.lootlemon.com/weapon/cyclops-bl1"
+      ],
+      "seriesSVerified": false
+    },
+    {
+      "id": "chimera-godroll",
+      "name": "Chimera · God-roll reference",
+      "category": "god-roll",
+      "base": "Chimera",
+      "donor": null,
+      "slot": "Unmapped",
+      "effect": "Multi-element revolver; compare damage and elemental performance.",
+      "status": "reference",
+      "sources": [
+        "https://www.lootlemon.com/weapon/chimera-bl1"
+      ],
+      "seriesSVerified": false
+    }
+  ]
+}

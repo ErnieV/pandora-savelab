@@ -2,6 +2,8 @@
 
 Native workshop not implemented. First use the [external WillowTree handoff](willowtree-integration.md) to test whether its existing editor can handle the actual console payload. Build the native workshop only after the format is understood.
 
+The [weapon recipe research catalog](weapon-recipes.md) is available in the local UI now, but does not generate or apply parts.
+
 ## User workflow
 
 Open a verified backup, select a character, browse inventory or bank, inspect a selected item and its observed attributes, optionally construct a local proposed item from known compatible game IDs, review the exact planned changes, and export a separate working-copy file.

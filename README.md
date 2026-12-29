@@ -26,6 +26,8 @@ WillowTree is the first editing backend. A [standalone GPL headless .NET 10 engi
 
 The [local UI](docs/local-ui.md) brings the save library, Xbox gamerpic lookup, raw cloud export and inventory inspector into a single loopback workspace. Edit plans are local drafts; binary save editing is not enabled.
 
+The [weapon recipe catalog](docs/weapon-recipes.md) lists documented hybrids, edition warnings, PC-mod research and god-roll references in the UI. No executable presets or Xbox compatibility are claimed.
+
 See [documentation index](docs/README.md), [roadmap](docs/roadmap.md) and [contributor / agent guidance](AGENTS.md).
 
 ## Project goals
