@@ -204,7 +204,22 @@ function renderArmory(){
  save.onclick=()=>task(save,async()=>{const fields={title:name.value,notes:notes.value,tags:tags.value.split(',').map(t=>t.trim()).filter(Boolean),category:category.value,rarity:rarity.value,favorite:fav.checked};
  const saved=e?await api('armory/update',{id:e.id,changes:fields}):await api('armory/entries',{...fields,game:gameInput.value,state:'opaque-unverified',code:code.value,provenance:'User supplied'});armorySelection=saved.id;await loadArmory();notice('Saved to private Armory.')});
  if(e){const del=el('button','button secondary','Delete entry');del.onclick=()=>task(del,async()=>{if(!confirm('Delete this Armory entry? Your savegames are not affected.'))return;await api('armory/delete',{id:e.id,confirm:true});armorySelection=null;await loadArmory()});detail.append(del)}
- detail.append(el('p','small','No native decoding or insertion. User-provided metadata is not verified game data.'))
+ if(e?.game==='bl1'&&e.state==='opaque-unverified'){
+  const checkBox=el('div','armory-form');checkBox.append(el('h3','','Check BL1 text code'));
+  const fmt=el('select');for(const [id,name] of [['','Select text layout'],['willowtree-bl1-text-v4','Four numeric values'],['willowtree-bl1-text-v6','Six numeric values']]){const opt=el('option','',name);opt.value=id;fmt.append(opt)}fmt.setAttribute('aria-label','Code layout');
+  const kind=el('select');for(const [id,name] of [['','Select item kind'],['weapon','Weapon (14 parts)'],['item','Other item (9 parts)']]){const opt=el('option','',name);opt.value=id;kind.append(opt)}kind.setAttribute('aria-label','Item kind');
+  checkBox.append(fmt,kind);const edition=armoryField(checkBox,'Exact local catalog edition label (optional)','edition',e.edition||'');
+  const check=el('button','button secondary','Check code and references'),result=el('div');checkBox.append(check,result);detail.append(checkBox);
+  check.onclick=()=>task(check,async()=>{result.replaceChildren();if(!fmt.value||!kind.value)throw Error('Select the known text layout and item kind.');
+   const r=await api('gear/check',{game:'bl1',format:fmt.value,kind:kind.value,code:e.code,edition:edition.value});
+   result.append(el('strong','','Text decoded · native compatibility unknown'));
+   for(const [status,n] of Object.entries(r.referenceCounts))result.append(el('p','small',n+' · '+status));
+   const parts=el('details');parts.append(el('summary','','Ordered part references'));for(const s of r.slots)parts.append(el('p','small',(s.index+1)+'. '+(s.reference||'(empty)')+' · '+s.status));result.append(parts);
+   const canonical=armoryField(result,'Canonical code (copy manually)','canonical',r.candidate.canonicalCode,true);canonical.readOnly=true;
+   result.append(el('p','small','No slot, level, DLC or build validation. No insertion or save changes.'));
+  });
+ }
+ detail.append(el('p','small','Native insertion is not enabled. User-provided metadata is not verified game data.'))
 }
 $('armoryNav').onclick=()=>task($('refresh'),openArmory);
 $('armorySearch').oninput=renderArmory;$('armoryGame').onchange=renderArmory;$('armoryFavorites').onchange=renderArmory;

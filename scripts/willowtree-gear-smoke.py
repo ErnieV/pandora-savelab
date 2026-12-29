@@ -45,3 +45,25 @@ for count, kind in [(14, "weapon"), (9, "item")]:
         if version == 6:
             run("gear-encode", fmt, kind, json.dumps({"parts": parts, "values": values[:-1] + [2]}).encode(), False)
 print("Synthetic gear exchange process tests passed; native compatibility unverified.")
+
+
+# Verify the actual Python-to-C# boundary and absence of false validity.
+from tempfile import TemporaryDirectory
+import sqlite3
+from pandora_savelab.gear_exchange import check_code, exchange
+from pandora_savelab.local_catalog import SCHEMA, DB_NAME
+
+with TemporaryDirectory() as temp:
+    root = Path(temp)
+    with sqlite3.connect(root / DB_NAME) as db:
+        db.executescript(SCHEMA)
+        db.execute('INSERT INTO sources VALUES (?,?,?,?,?,?,?)',
+                   (1,'localized-csv','bl1','Synthetic edition','en','Synthetic source','a'*64))
+        db.execute('INSERT INTO records VALUES (?,?,?,?,?,?,?,?)',
+                   (1,'part','Synthetic.Part0',1,'Synthetic name',None,None,'{}'))
+    db.close()
+    data = check_code(root, engine, fmt, kind, canonical, 'Synthetic edition')
+    assert data['slots'][0]['status'] == 'matched-local-reference'
+    assert data['validation']['eligibleForInsertion'] is False
+    assert exchange(engine,'encode',fmt,kind,{'parts':parts,'values':values})['canonicalCode'] == canonical
+print("Python gateway and catalog evidence smoke passed.")

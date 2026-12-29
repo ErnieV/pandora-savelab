@@ -47,3 +47,7 @@ native engine process or rebuildable catalog database. The loopback UI
 accesses it through token-checked routes; imports require preview and
 confirmation, and no native insertion capability is granted. See
 [Armory status](ps03-status.md).
+
+### Gear exchange and candidate evidence (PS-04/05)
+
+The GPL engine owns the strict BL1 text exchange codec. The MIT Python gateway uses private stdin and verifies the returned namespace, flags and canonical text. The candidate checker performs read-only exact reference lookups in the local catalog; all native validation and mutation remain disabled. See [PS-05](ps05-status.md).

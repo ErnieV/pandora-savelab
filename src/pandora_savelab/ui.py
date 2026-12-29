@@ -18,6 +18,7 @@ from .editor_engine import select_adapter, EngineConfig
 from .editor_model import editor_catalog, preview_model
 from .gear_contract import inspection_contract
 from .armory import Armory, MAX_BUNDLE
+from .gear_exchange import check_code
 from .local_catalog import part_texts
 from .weapon_cards import catalog as recipe_catalog, recipe_card, local_card_texts, attach_part_texts
 from .offline import inspect_file, verify_export, atom_path, ValidationError, hash_file
@@ -220,7 +221,12 @@ def handler(workspace, token):
                 if size > (MAX_BUNDLE if self.path == '/api/armory/import' else 65536): raise ValidationError('Request too large.')
                 body = json.loads(data or b'{}')
                 if not isinstance(body, dict): raise ValidationError('Invalid request.')
-                if self.path == '/api/armory/search': result = {'entries': workspace.armory.search(body)}
+                if self.path == '/api/gear/check':
+                    if set(body) != {'game','format','kind','code','edition'} or body['game'] != 'bl1':
+                        raise ValidationError('Select a BL1 exchange namespace, kind and catalog edition label.')
+                    result = check_code(workspace.root, workspace.engine, body['format'], body['kind'],
+                                        body['code'], body['edition'])
+                elif self.path == '/api/armory/search': result = {'entries': workspace.armory.search(body)}
                 elif self.path == '/api/armory/entries': result = workspace.armory.create(body)
                 elif self.path == '/api/armory/update': result = workspace.armory.update(body.get('id'), body.get('changes'))
                 elif self.path == '/api/armory/delete':

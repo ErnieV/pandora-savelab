@@ -57,6 +57,12 @@ def parser() -> argparse.ArgumentParser:
         command.add_argument("save", type=Path)
         command.add_argument("--format", required=True, choices=FORMATS[1:])
         engine_options(command)
+    gear = sub.add_parser("gear-check", help="decode a private BL1 text code and check local reference evidence")
+    gear.add_argument("--engine", type=Path, required=True)
+    gear.add_argument("--workspace", type=Path, default=Path.home()/".pandora-savelab")
+    gear.add_argument("--format", choices=("willowtree-bl1-text-v4","willowtree-bl1-text-v6"), required=True)
+    gear.add_argument("--kind", choices=("weapon","item"), required=True)
+    gear.add_argument("--edition", default="", help="Exact local catalog edition label (not verified)")
     ui = sub.add_parser("ui", help="open local save manager and inventory workspace")
     ui.add_argument("--workspace", type=Path, default=Path.home()/".pandora-savelab")
     ui.add_argument("--engine", type=Path, default=Path("engines/willowtree-headless/bin/Release/net10.0/WillowTree.Headless.dll"))
@@ -69,6 +75,18 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == "gear-check":
+            from .gear_exchange import check_code, MAX_INPUT
+            raw = sys.stdin.buffer.read(MAX_INPUT + 1)
+            if len(raw) > MAX_INPUT:
+                raise ValidationError("Exchange input exceeds size limit.")
+            try:
+                code = raw.decode("utf-8")
+            except UnicodeError:
+                raise ValidationError("Invalid UTF-8 exchange code.") from None
+            report = check_code(args.workspace, args.engine, args.format, args.kind, code, args.edition)
+            print(json.dumps(report, indent=2))
+            return 0  # evidence collected; not validation success
         if args.command == "ps01-check":
             from .ps01 import check_pair
             report = check_pair(args.first,args.second,engine=args.engine,

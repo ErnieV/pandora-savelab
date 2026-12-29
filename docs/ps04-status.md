@@ -62,5 +62,4 @@ No user save or proprietary game material is involved.
 Actual BL1 native item compatibility and every target save remain unverified.
 This is the first reviewed clipboard codec; BL2/TPS/BL3 code exchange,
 complete candidate resolution, native record export, and save insertion are not
-implemented by this work. UI integration follows separately; My Armory still
-stores opaque code unchanged. PS-01 is blocked on genuine authorized evidence.
+implemented by this work. The [PS-05 evidence checker](ps05-status.md) integrates BL1 decoding in My Armory without changing its opaque code. PS-01 is blocked on genuine authorized evidence.

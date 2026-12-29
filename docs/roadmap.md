@@ -86,3 +86,5 @@ PS-02 read-only shared identity/capability contract and PS-03 private Armory
 are implemented. PS-01 still requires a genuine authorized Series S save
 and native verification. See the [ordered implementation plan](implementation-plan.md)
 and [Armory status](ps03-status.md); later mutation and restore gates remain closed.
+
+PS-04 BL1 text exchange and the PS-05 offline evidence subset now have separate implementation records. Full candidate validation and PS-06 insertion are still gated by an authorized target save and format-specific compatibility evidence. See [PS-05 status](ps05-status.md).

@@ -111,6 +111,8 @@ Define positive and negative synthetic/authorized fixture sets, strict version a
 
 Candidate resolver takes a decoded owned gear item or complete authorized local definition, selected level/optional supported fields, target native context. Use the existing `local_catalog.py` for evidence/metadata, not a serializer. For each required slot/reference, record match, origin, allowed part count/type, exclusivity, native level range, expansion/version constraints and any missing evidence. Unknown is not valid. Distinguish a documented hybrid from one verified to survive the specific build; do not force an invalid combination or bypass sanity checks. Conventional valid item insertion first; experimental combinations remain research-only until independently proven. No new asset distribution.
 
+See [PS-05 offline evidence checker](ps05-status.md) for implemented reference resolution and the explicit remaining G2/native validation blocker.
+
 ## PS-06 — transaction and first insertion
 
 - Only an explicitly supported engine can prepare a native plan after G2. Source hash and opaque native record fingerprint protect against stale selection; check again immediately before commit. Drafts are nonexecutable until all required validation passes. Scope limited to one document/one item at first.

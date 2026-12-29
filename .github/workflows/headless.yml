@@ -5,6 +5,8 @@ on:
     paths:
       - 'engines/willowtree-headless/**'
       - 'engines/gibbed-headless/**'
+      - 'src/pandora_savelab/gear_exchange.py'
+      - 'scripts/willowtree-gear-smoke.py'
       - '.github/workflows/headless.yml'
       - 'src/pandora_savelab/ps01.py'
       - 'tests/test_ps01.py'
@@ -12,6 +14,8 @@ on:
     paths:
       - 'engines/willowtree-headless/**'
       - 'engines/gibbed-headless/**'
+      - 'src/pandora_savelab/gear_exchange.py'
+      - 'scripts/willowtree-gear-smoke.py'
       - '.github/workflows/headless.yml'
       - 'src/pandora_savelab/ps01.py'
       - 'tests/test_ps01.py'
@@ -36,4 +40,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/willowtree-gear-smoke.py engines/willowtree-headless/bin/Release/net10.0/WillowTree.Headless.dll
+        env:
+          PYTHONPATH: src
       - run: dotnet build engines/gibbed-headless/Gibbed.Headless.csproj -c Release

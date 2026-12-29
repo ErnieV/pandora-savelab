@@ -4,6 +4,7 @@
 - [PS-02 shared contract](ps02-status.md): engine/document identity and explicit read-only capabilities.
 - [PS-03 My Armory](ps03-status.md): private persistent collection and API.
 - [PS-04 BL1 clipboard codec](ps04-status.md): strict text exchange and synthetic tests.
+- [PS-05 candidate evidence checker](ps05-status.md): exact local reference matches and remaining native gates.
 - [First run on macOS](first-run.md): install, offline checks, and optional controlled cloud-export experiment.
 - [Roadmap](roadmap.md): phases and go/no-go gates.
 - [Implementation plan — shared editor capabilities](implementation-plan.md): ordered work packages, contracts, acceptance criteria and releases.
