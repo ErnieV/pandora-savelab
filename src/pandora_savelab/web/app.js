@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const token=document.querySelector('meta[name=pandora-token]').content;
-const state={saves:[],selected:null,data:null,kind:'weapons',index:null,example:false,busy:false,catalog:null};
+const state={saves:[],selected:null,data:null,kind:'weapons',index:null,example:false,busy:false,catalog:null,format:'auto'};
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n};
 const show=(n,visible)=>n.classList.toggle('hidden',!visible);
 const format=n=>Number.isFinite(n)?n.toLocaleString('en-US'):'—';
@@ -13,7 +13,7 @@ async function api(path,body,raw=false){
 }
 async function task(button,fn){if(state.busy)return;state.busy=true;const original=button.textContent;button.disabled=true;button.textContent='Working…';notice('');try{await fn()}catch(e){notice(e.message,true)}finally{button.disabled=false;button.textContent=original;state.busy=false}}
 function account(a){$('gamertag').textContent=a.gamertag||'Local account';$('accountStatus').textContent=a.state==='connected'?'Xbox session available':a.state==='expired'?'Sign-in expired':'Offline workspace';$('avatar').replaceChildren();if(a.avatar){const image=el('img');image.alt='Xbox gamerpic';image.referrerPolicy='no-referrer';image.src=a.avatar;image.addEventListener('error',()=>{$('avatar').replaceChildren('X')});$('avatar').append(image)}else $('avatar').textContent=(a.gamertag||'X').slice(0,1).toUpperCase()}
-async function refresh(){const r=await api('library');state.saves=r.saves;if(!$('avatar').querySelector('img'))account(r.account);$('engineStatus').innerHTML=' <i></i> '+(r.engine?'Engine file available':'Engine not built');$('engineStatus').classList.toggle('ready',r.engine);renderSaves()}
+async function refresh(){const r=await api('library');state.saves=r.saves;if(!$('avatar').querySelector('img'))account(r.account);$('engineStatus').innerHTML=' <i></i> '+([r.engine?'BL1 configured':'BL1 unavailable',r.externalEngines?.bl2?'BL2 configured':'BL2 unavailable',r.externalEngines?.bl3?'BL3 configured':'BL3 unavailable'].join(' · '));$('engineStatus').classList.toggle('ready',r.engine);renderSaves()}
 function renderSaves(){const list=$('saveList');list.replaceChildren();$('saveCount').textContent=state.saves.length;for(const s of state.saves){const b=el('button','save-card'+(state.selected===s.id?' selected':''));b.append(el('strong','',s.name),el('small','',s.source+' · '+Math.ceil(s.bytes/1024)+' KB'));b.onclick=()=>task(b,()=>openSave(s));list.append(b)}if(!state.saves.length)list.append(el('div','small','No imported saves yet.'))}
 function navigate(cloud){show($('recipePanel'),false);$('recipeNav').classList.remove('active');show($('cloudPanel'),cloud);show($('workspace'),!cloud);$('cloudNav').classList.toggle('active',cloud);$('libraryNav').classList.toggle('active',!cloud)}
 const recipeLabels={'documented':'Documented hybrid','reference':'God-roll reference','edition-warning':'Edition warning','mod-only':'PC mod only'};
@@ -30,8 +30,8 @@ function renderRecipes(){
 }
 $('recipeNav').onclick=()=>task($('refresh'),async()=>{const r=await api('recipes');recipes=r.entries;show($('recipePanel'),true);show($('workspace'),false);show($('cloudPanel'),false);$('recipeNav').classList.add('active');$('libraryNav').classList.remove('active');$('cloudNav').classList.remove('active');renderRecipes()});
 $('recipeSearch').oninput=renderRecipes;$('recipeFilter').onchange=renderRecipes;
-async function openSave(s){
- const r=await api('inspect',{id:s.id});state.selected=s.id;state.example=false;state.data=r.view;state.kind='weapons';state.index=null;show($('empty'),false);show($('previewSelector'),false);navigate(false);renderSaves();
+async function openSave(s,format='auto'){
+ const r=await api('inspect',{id:s.id,format});state.format=format;state.selected=s.id;state.example=false;state.data=r.view;state.kind=r.view?.game.containers[0]||'weapons';state.index=null;show($('empty'),false);show($('previewSelector'),false);show($('formatSelector'),true);show($('nativeInspect'),true);$('nativeFormat').value=format;navigate(false);renderSaves();
  $('crumb').textContent=s.name;$('source').textContent=r.view?r.view.game.label+' · '+s.source:s.source;
  $('character').textContent=r.view?.character?.name||s.name;
  $('subtitle').textContent=r.view?(r.view.character.class||'Character')+' · '+r.view.game.state:r.info.signature_hint;
@@ -39,9 +39,9 @@ async function openSave(s){
  renderData();if(r.note)notice(r.note,true)
 }
 const display=v=>v===null||v===undefined?'—':typeof v==='number'?format(v):String(v);
-const containerNames={weapons:'Weapons',items:'Items',bank:'Bank',sharedBank:'Shared bank',lostLoot:'Lost loot'};
+const containerNames={inventory:'Inventory',weapons:'Weapons',items:'Items',bank:'Bank',sharedBank:'Shared bank',lostLoot:'Lost loot'};
 function renderData(){
- const d=state.data;show($('metrics'),!!d);show($('detail'),!!d);show($('gameProperties'),!!d);if(!d)return;
+ const d=state.data;show($('metrics'),!!d&&d.documentKind!=='profile');show($('detail'),!!d);show($('gameProperties'),!!d);if(!d)return;
  const c=d.character||{};for(const key of ['level','cash','experience'])$(key).textContent=format(c[key]);$('backpack').textContent=format(c.backpackSize);
  const props=$('gameProperties');props.replaceChildren();
  for(const f of d.game.characterFields){if(c[f.key]!==undefined&&c[f.key]!==null){const chip=el('div','property-chip');chip.append(el('span','',f.label),el('strong','',display(c[f.key])));props.append(chip)}}
@@ -76,14 +76,14 @@ function renderInspector(){
   fields.append(label)
  }panel.append(fields);
  if(Object.keys(inputs).length){const save=el('button','button primary','Save edit plan');save.onclick=()=>task(save,async()=>{if(!Object.values(inputs).every(input=>input.checkValidity()&&input.value!==''))throw Error('Use valid nonnegative values.');const proposed=Object.fromEntries(Object.entries(inputs).map(([k,input])=>[k,Number(input.value)]));await api('draft',{id:state.selected,kind:item.ref.container,index:item.ref.nativeIndex,fields:proposed});notice('Draft saved locally. Original save unchanged. No modified save or cloud upload was generated.')});panel.append(save)}
- panel.append(el('p','small',d.preview?'Synthetic preview. No game parser or write operation is used.': 'Draft only. Raw format fields are not validated game stats. No modified save is written.'));
+ panel.append(el('p','small',d.preview?'Synthetic preview. No game parser or write operation is used.':d.game.capabilities.draft?'Draft only. Raw format fields are not validated game stats.':'Read-only native record. Unknown or packed parts are not guessed.'));
 }
 async function demo(game='bl1'){
  if(typeof game!=='string')game='bl1';
  await task($('refresh'),async()=>{
   if(!state.catalog){state.catalog=await api('editor-catalog');const selector=$('previewGame');selector.replaceChildren();for(const g of state.catalog.games){const o=el('option','',g.label);o.value=g.id;selector.append(o)}}
   const view=await api('preview',{game});navigate(false);state.selected=null;state.example=true;state.kind='weapons';state.index=0;state.data=view;
-  $('previewGame').value=game;show($('previewSelector'),true);$('source').textContent=view.game.label+' · SYNTHETIC PREVIEW';$('character').textContent=view.character.name;
+  $('previewGame').value=game;show($('previewSelector'),true);show($('formatSelector'),false);show($('nativeInspect'),false);$('source').textContent=view.game.label+' · SYNTHETIC PREVIEW';$('character').textContent=view.character.name;
   $('subtitle').textContent=view.game.engine+' · '+view.game.state;$('saveStatus').textContent='Demo · no real save';$('crumb').textContent='Game preview';show($('empty'),false);show($('roundtrip'),false);renderSaves();renderData();notice('')
  })
 }
@@ -93,7 +93,8 @@ $('profile').onclick=()=>task($('profile'),async()=>{const p=await api('profile'
 $('libraryNav').onclick=()=>navigate(false);$('cloudNav').onclick=()=>navigate(true);
 $('importFile').onchange=()=>{const f=$('importFile').files[0];if(!f)return;task($('refresh'),async()=>{const r=await api('import',f,true);await refresh();await openSave(state.saves.find(s=>s.id===r.id));$('importFile').value=''})};
 $('discover').onclick=()=>task($('discover'),async()=>{const games=await api('titles',{});const box=$('titles');box.replaceChildren();if(!games.length)box.append(el('p','callout','No Borderlands titles found.'));for(const g of games){const row=el('div','game-row'),desc=el('div');desc.append(el('strong','',g.name),el('p','',g.devices.join(' · ')||'Platform not confirmed'));const b=el('button','button secondary',g.available?'Download backup':'Unavailable');b.disabled=!g.available;b.onclick=()=>task(b,async()=>{const r=await api('export',{id:g.id});await refresh();navigate(false);notice('Cloud export status: '+r.status+'. Choose a downloaded payload in the library.')});row.append(desc,b);box.append(row)}});
-$('roundtrip').onclick=()=>task($('roundtrip'),async()=>{const r=await api('roundtrip',{id:state.selected});notice(r.parsed?(r.parsed.identical?'Roundtrip is byte-identical. No file was written.':'Roundtrip differs. Do not edit or restore this save.'):(r.note||'No result.'),!r.parsed?.identical)});
+$('nativeInspect').onclick=()=>task($('nativeInspect'),()=>openSave(state.saves.find(s=>s.id===state.selected),$('nativeFormat').value));
+$('roundtrip').onclick=()=>task($('roundtrip'),async()=>{const r=await api('roundtrip',{id:state.selected,format:state.format});notice(r.parsed?(r.parsed.identical?'Roundtrip is byte-identical. No output was retained.':'Roundtrip differs. Do not edit or restore this save.'):(r.note||'No result.'),!r.parsed?.identical)});
 $('demo').onclick=demo;$('emptyDemo').onclick=demo;
 $('search').oninput=renderItems;
 refresh().catch(e=>notice(e.message,true));

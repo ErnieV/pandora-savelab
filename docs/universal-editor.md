@@ -1,6 +1,6 @@
 # Universal editor: source audit and design
 
-Research date: 2026-12-29. The goal is one consistent local UI and a native
+Research date: 2026-12-29. Update: the optional BL3 worker and Gibbed bridge are now implemented as integration candidates; see [native engine setup](native-engines.md) for current status. The findings below describe the initial design. The goal is one consistent local UI and a native
 format adapter for each game, not a universal save-file format. BL1 remains
 the first Series S target; new engines must not delay that feasibility gate.
 

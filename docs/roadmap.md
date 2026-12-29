@@ -63,7 +63,8 @@ Only proceed if supported and permitted write access is confirmed. Never force a
 
 - [x] Local save manager and inventory inspector with synthetic preview and draft-only edit plans.
 - [x] Shared presentation model and game-specific field descriptors with BL1 adapter and synthetic BL2/TPS/BL3 samples.
-- [ ] Audit, pin, build and test remaining adapters separately; see [universal editor](universal-editor.md).
+- [x] Pin BL3 and BL2 upstream references, implement opt-in BL3 worker and BL2 bridge/routing, add synthetic tests.
+- [ ] Verify native BL3 smoke, complete compatible Gibbed dependencies and test native bridge, add TPS. See [native setup](native-engines.md).
 
 - [ ] Local character and inventory browser.
 - [ ] Search and filter items by their game properties.

@@ -13,7 +13,7 @@ import webbrowser
 from datetime import datetime, timezone
 
 from . import ui_cloud
-from .editor_engine import select_adapter
+from .editor_engine import select_adapter, EngineConfig
 from .editor_model import editor_catalog, preview_model
 from .offline import inspect_file, verify_export, atom_path, ValidationError, hash_file
 
@@ -21,10 +21,11 @@ MAX_SAVE = 16 * 1024 * 1024
 
 
 class Workspace:
-    def __init__(self, root: Path, engine: Path):
+    def __init__(self, root: Path, engine: Path, config: EngineConfig | None = None):
         self.root = root.expanduser().resolve()
         self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.engine = engine.expanduser().resolve()
+        self.config = config or EngineConfig()
         for name in ('local', 'exports', 'drafts'):
             self.root.joinpath(name).mkdir(mode=0o700, exist_ok=True)
 
@@ -81,21 +82,23 @@ class Workspace:
         p.chmod(0o600)
         return key
 
-    def inspect(self, key, action='inspect'):
+    def inspect(self, key, action='inspect', format_id='auto'):
         p, _, backup, _ = self.entry(key)
         info = inspect_file(p)
         response = {'info': info, 'verifiedBackup': bool(backup), 'parsed': None, 'view': None, 'note': None}
-        adapter = select_adapter(info['signature_hint'], self.engine)
+        adapter = select_adapter(info['signature_hint'], self.engine, self.config, format_id)
         if adapter is None:
-            response['note'] = 'No verified adapter for this payload. BL2, TPS and BL3 are preview-only.'
+            response['note'] = 'No automatic parser selected. For BL2 or BL3, explicitly choose the known native format and configure its engine.'
             return response
         try:
             native = adapter.inspect(p, action)
             if action == 'inspect':
                 response['view'] = adapter.project(native)
             response['parsed'] = native
+        except ValidationError as exc:
+            response['note'] = str(exc)
         except (OSError, ValueError, subprocess.TimeoutExpired):
-            response['note'] = 'Headless engine unavailable or format unsupported. Build .NET 10 engine and check its path.'
+            response['note'] = 'Backend unavailable, timed out or rejected this format. See engine setup.'
         return response
 
     def draft(self, key, body):
@@ -146,7 +149,7 @@ def handler(workspace, token):
             if self.path == '/api/editor-catalog': return self.send(200, editor_catalog())
             if self.path == '/api/recipes':
                 return self.send(200, files('pandora_savelab').joinpath('web', 'recipes.json').read_bytes())
-            if self.path == '/api/library': return self.send(200, {'saves': workspace.library(), 'account': ui_cloud.status(), 'engine': workspace.engine.is_file()})
+            if self.path == '/api/library': return self.send(200, {'saves': workspace.library(), 'account': ui_cloud.status(), 'engine': workspace.engine.is_file(), 'externalEngines': workspace.config.available()})
             return self.send(404, {'error': 'Not found.'})
         def do_POST(self):
             if not self.authorized(): return self.send(403, {'error': 'Local session required.'})
@@ -165,8 +168,8 @@ def handler(workspace, token):
                 elif self.path == '/api/export':
                     root = workspace.root / 'exports' / uuid.uuid4().hex; root.mkdir(mode=0o700)
                     result = {'status': ui_cloud.export(str(body.get('id', '')), root)}
-                elif self.path == '/api/inspect': result = workspace.inspect(body.get('id'))
-                elif self.path == '/api/roundtrip': result = workspace.inspect(body.get('id'), 'roundtrip')
+                elif self.path == '/api/inspect': result = workspace.inspect(body.get('id'), format_id=body.get('format', 'auto'))
+                elif self.path == '/api/roundtrip': result = workspace.inspect(body.get('id'), 'roundtrip', body.get('format', 'auto'))
                 elif self.path == '/api/draft': result = workspace.draft(body.get('id'), body)
                 else: return self.send(404, {'error': 'Not found.'})
                 return self.send(200, result)
@@ -175,8 +178,8 @@ def handler(workspace, token):
     return Handler
 
 
-def serve(root: Path, engine: Path, port: int = 0, open_browser: bool = True):
-    workspace = Workspace(root, engine)
+def serve(root: Path, engine: Path, port: int = 0, open_browser: bool = True, config: EngineConfig | None = None):
+    workspace = Workspace(root, engine, config)
     server = ThreadingHTTPServer(('127.0.0.1', port), handler(workspace, secrets.token_urlsafe(32)))
     url = f'http://127.0.0.1:{server.server_port}/'
     print(f'Pandora local workspace: {url}', flush=True)

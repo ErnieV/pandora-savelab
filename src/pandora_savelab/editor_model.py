@@ -7,7 +7,7 @@ from copy import deepcopy
 from .offline import ValidationError
 
 SCHEMA_VERSION = 1
-GROUPS = ('weapons', 'items', 'bank', 'sharedBank', 'lostLoot')
+GROUPS = ('weapons', 'items', 'bank', 'sharedBank', 'lostLoot', 'inventory')
 
 
 def field(key, label, mode='display', minimum=None, maximum=None):
@@ -21,8 +21,8 @@ GAMES = {
             'itemFields': [field('level', 'Required level', 'draft', 0, 32767),
                            field('quality', 'Raw quality', 'draft', 0, 32767)],
             'secondaryColumn': 'quality', 'containers': ['weapons', 'items', 'bank']},
-    'bl2': {'label': 'Borderlands 2', 'engine': 'Gibbed (planned)',
-            'state': 'preview only; adapter not implemented',
+    'bl2': {'label': 'Borderlands 2', 'engine': 'Gibbed local bridge',
+            'state': 'synthetic preview; external bridge requires compatible libraries',
             'characterFields': [field('eridium', 'Eridium'), field('opLevel', 'OP level')],
             'itemFields': [field('level', 'Required level'), field('opLevel', 'OP requirement'),
                            field('manufacturer', 'Manufacturer'), field('rarity', 'Rarity')],
@@ -33,8 +33,8 @@ GAMES = {
             'itemFields': [field('level', 'Required level'), field('manufacturer', 'Manufacturer'),
                            field('rarity', 'Rarity')],
             'secondaryColumn': 'rarity', 'containers': ['weapons', 'items', 'bank']},
-    'bl3': {'label': 'Borderlands 3', 'engine': 'BL3 CLI (planned)',
-            'state': 'preview only; adapter not implemented',
+    'bl3': {'label': 'Borderlands 3', 'engine': 'BL3 CLI local adapter',
+            'state': 'synthetic preview; external engine requires setup',
             'characterFields': [field('eridium', 'Eridium'), field('mayhemLevel', 'Mayhem mode')],
             'itemFields': [field('level', 'Required level'), field('mayhemLevel', 'Item Mayhem level'),
                            field('anointment', 'Anointment'), field('manufacturer', 'Manufacturer'),
@@ -42,11 +42,11 @@ GAMES = {
             'secondaryColumn': 'mayhemLevel', 'containers': ['weapons', 'items', 'sharedBank', 'lostLoot']},
 }
 CONTAINER_LABELS = {'weapons': 'Weapons', 'items': 'Items', 'bank': 'Bank',
-                    'sharedBank': 'Shared bank', 'lostLoot': 'Lost loot'}
+                    'sharedBank': 'Shared bank', 'lostLoot': 'Lost loot', 'inventory': 'Inventory'}
 
 
 def game_metadata(game, preview=False):
-    if game not in GAMES:
+    if not isinstance(game, str) or game not in GAMES:
         raise ValidationError('Unknown editor game.')
     meta = deepcopy(GAMES[game])
     meta['id'] = game
@@ -77,6 +77,53 @@ def normalize_bl1(native):
                             'parts': [{'label': f'Reference {i + 1}', 'reference': p} for i, p in enumerate(parts)],
                             'attributes': {k: record.get(k) for k in ('level', 'quality')}})
         result['containers'][group] = records
+    return result
+
+
+def normalize_external(native, game):
+    """External engines project only observed fields; preserve native identity."""
+    if game not in ('bl2', 'bl3') or native.get('schemaVersion') != 1:
+        raise ValidationError('Unsupported external response schema.')
+    kind = native.get('documentKind')
+    if game == 'bl2' and kind == 'character':
+        groups = ['weapons', 'items', 'bank']
+    elif game == 'bl3' and kind == 'character':
+        groups = ['inventory']
+    elif game == 'bl3' and kind == 'profile':
+        groups = ['sharedBank', 'lostLoot']
+    else:
+        raise ValidationError('Unsupported document kind.')
+    containers = native.get('containers')
+    if not isinstance(containers, dict) or set(containers) != set(groups):
+        raise ValidationError('Unexpected native containers.')
+    meta = game_metadata(game)
+    meta['state'] = 'Read-only native inspection; Xbox compatibility unverified'
+    meta['capabilities'].update(inspect=True, roundtrip=True)
+    meta['containers'] = groups
+    if game == 'bl2':
+        meta['itemFields'].append(field('rawGrade', 'Raw manufacturer grade'))
+        meta['characterFields'].append(field('skillPoints', 'Skill points'))
+    if kind == 'profile':
+        meta['characterFields'] = [field('goldenKeys', 'Golden keys'), field('diamondKeys', 'Diamond keys')]
+    result = {'schemaVersion': SCHEMA_VERSION, 'game': meta, 'documentKind': kind,
+              'preview': False, 'character': dict(native.get('character', {})),
+              'sourceSha256': native.get('sourceSha256'), 'containers': {}}
+    for group in groups:
+        rows, seen = [], set()
+        for record in containers[group]:
+            index = record.get('nativeIndex')
+            collection = record.get('nativeCollection', group)
+            if type(index) is not int or index < 0 or not isinstance(collection, str) or (collection,index) in seen:
+                raise ValidationError('Invalid or duplicate native item reference.')
+            seen.add((collection,index))
+            rows.append({'ref': {'document': kind, 'container': group, 'nativeIndex': index,
+                                 'nativeCollection': collection},
+                         'name': record.get('name') or f'Record {index + 1}',
+                         'parts': record.get('parts', []),
+                         'attributes': record.get('attributes', {}),
+                         'serialDecoded': record.get('serialDecoded', False),
+                         'partsDecoded': record.get('partsDecoded', False)})
+        result['containers'][group] = rows
     return result
 
 

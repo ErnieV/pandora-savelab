@@ -1,12 +1,14 @@
-name: Headless WillowTree build and self-tests
+name: Headless engine builds and WillowTree self-tests
 on:
   push:
     paths:
       - 'engines/willowtree-headless/**'
+      - 'engines/gibbed-headless/**'
       - '.github/workflows/headless.yml'
   pull_request:
     paths:
       - 'engines/willowtree-headless/**'
+      - 'engines/gibbed-headless/**'
       - '.github/workflows/headless.yml'
 permissions:
   contents: read
@@ -23,3 +25,4 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet build engines/willowtree-headless/WillowTree.Headless.csproj -c Release
       - run: dotnet run --project engines/willowtree-headless/WillowTree.Headless.csproj -c Release --no-build -- self-test
+      - run: dotnet build engines/gibbed-headless/Gibbed.Headless.csproj -c Release

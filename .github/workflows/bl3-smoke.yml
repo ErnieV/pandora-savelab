@@ -1,0 +1,26 @@
+name: Pinned BL3 synthetic smoke
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/pandora_savelab/bl3_worker.py'
+      - 'scripts/bl3-smoke.py'
+      - '.github/workflows/bl3-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install protobuf==5.27.3
+      - run: python -m pip install --no-deps "bl3-cli-saveedit @ git+https://github.com/apocalyptech/bl3-cli-saveedit.git@d459b28a7e88f1a5ae0f16118272d8a5383b8b04"
+      - run: python scripts/bl3-smoke.py

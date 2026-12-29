@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add optional pinned BL3 character/profile worker and native inspection/roundtrip selectors, separate experimental Gibbed BL2 bridge, external-engine setup and fixture CI. No native runtime success or Xbox compatibility asserted.
+
 - Add source-level research, a shared game editor view model, BL1 inspection adapter, game-dependent fields/containers and read-only synthetic BL2/TPS/BL3 previews. No new native parsers or save writes.
 
 - Add offline searchable weapon recipe references with documented hybrids, Enhanced edition cautions, PC-mod-only research and god-roll source links. No executable presets.

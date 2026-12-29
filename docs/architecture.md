@@ -12,7 +12,7 @@
 
 All payloads remain on the user's machine and outside Git. A new export directory is required. The wrapper does not certify installed dependency integrity; install only the reviewed pinned revision in an isolated environment.
 
-- editor_engine.py: read-only per-game adapter boundary, currently only raw WSG.
+- editor_engine.py: read-only adapter boundary, raw WSG plus opt-in native BL3 and Gibbed BL2 bridge; see native-engines.md.
 - editor_model.py: versioned display projection and capabilities; BL2/TPS/BL3 synthetic previews.
 
 See [universal editor design](universal-editor.md) for the source audit and native write contract. The display model is intentionally not a save serialization schema.
