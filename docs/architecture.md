@@ -38,3 +38,12 @@ Cloud commands return the upstream process status when launched successfully.
 Account session and upstream dependency are private local concerns. Remote metadata and save contents are untrusted bytes. Never deserialize arbitrary executable objects. A local manifest checksum is not a proof of remote origin, a supported format or future restoration.
 
 The optional local UI (ui.py, ui_cloud.py, web/) connects the existing provider and separate engine using only a loopback server and explicit opt-in account actions. Drafts are JSON sidecars, not modified saves. See local-ui.md.
+
+### Private Armory (PS-03)
+
+The local workspace owns a separate transactional SQLite collection of
+game-scoped references and opaque user codes. It does not depend on the
+native engine process or rebuildable catalog database. The loopback UI
+accesses it through token-checked routes; imports require preview and
+confirmation, and no native insertion capability is granted. See
+[Armory status](ps03-status.md).

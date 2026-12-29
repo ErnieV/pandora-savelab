@@ -79,3 +79,10 @@ Shared feature gaps and prioritized acceptance criteria: [cross-game editor audi
 
 No online competitive advantage, achievement manipulation, marketplace integration or public distribution of modified account data is a project goal.
 
+
+### Shared editor work packages
+
+PS-02 read-only shared identity/capability contract and PS-03 private Armory
+are implemented. PS-01 still requires a genuine authorized Series S save
+and native verification. See the [ordered implementation plan](implementation-plan.md)
+and [Armory status](ps03-status.md); later mutation and restore gates remain closed.

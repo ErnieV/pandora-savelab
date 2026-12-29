@@ -83,6 +83,8 @@ Suggested engine methods: `inspect`, `roundtrip`, `decode_item`, `encode_item`, 
 
 ## PS-03 — My Armory independent of saves
 
+See [PS-03 implementation status](ps03-status.md) for implemented local collection, API, limits and tests.
+
 Create a private SQLite `armory.sqlite3` separate from the rebuildable read-only data catalog; no downloaded game assets or public user code. Atomic transactions and migration with schema version; protect with private permissions; use no external services. Proposed tables:
 
 - `entries`: UUID, game/edition, origin format/revision, state (reference, opaque-unverified, decoded, verified-local), native material or reference (nullable), item identity fingerprint when known, display title/known type/rarity, provenance/source, timestamps.

@@ -43,3 +43,7 @@ weapon-card-texts.json
 .catalog-*.sqlite3*
 local-catalog-inputs/
 local-catalog-manifest.json
+
+# Private Armory data and exports
+armory.sqlite3*
+pandora-armory.private*.json

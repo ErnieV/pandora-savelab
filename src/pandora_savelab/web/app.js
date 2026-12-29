@@ -15,7 +15,7 @@ async function task(button,fn){if(state.busy)return;state.busy=true;const origin
 function account(a){$('gamertag').textContent=a.gamertag||'Local account';$('accountStatus').textContent=a.state==='connected'?'Xbox session available':a.state==='expired'?'Sign-in expired':'Offline workspace';$('avatar').replaceChildren();if(a.avatar){const image=el('img');image.alt='Xbox gamerpic';image.referrerPolicy='no-referrer';image.src=a.avatar;image.addEventListener('error',()=>{$('avatar').replaceChildren('X')});$('avatar').append(image)}else $('avatar').textContent=(a.gamertag||'X').slice(0,1).toUpperCase()}
 async function refresh(){const r=await api('library');state.saves=r.saves;if(!$('avatar').querySelector('img'))account(r.account);$('engineStatus').innerHTML=' <i></i> '+([r.engine?'BL1 configured':'BL1 unavailable',r.externalEngines?.bl2?'BL2 configured':'BL2 unavailable',r.externalEngines?.bl3?'BL3 configured':'BL3 unavailable'].join(' · '));$('engineStatus').classList.toggle('ready',r.engine);renderSaves()}
 function renderSaves(){const list=$('saveList');list.replaceChildren();$('saveCount').textContent=state.saves.length;for(const s of state.saves){const b=el('button','save-card'+(state.selected===s.id?' selected':''));b.append(el('strong','',s.name),el('small','',s.source+' · '+Math.ceil(s.bytes/1024)+' KB'));b.onclick=()=>task(b,()=>openSave(s));list.append(b)}if(!state.saves.length)list.append(el('div','small','No imported saves yet.'))}
-function navigate(cloud){show($('recipePanel'),false);$('recipeNav').classList.remove('active');show($('cloudPanel'),cloud);show($('workspace'),!cloud);$('cloudNav').classList.toggle('active',cloud);$('libraryNav').classList.toggle('active',!cloud)}
+function navigate(cloud){show($('armoryPanel'),false);$('armoryNav').classList.remove('active');show($('recipePanel'),false);$('recipeNav').classList.remove('active');show($('cloudPanel'),cloud);show($('workspace'),!cloud);$('cloudNav').classList.toggle('active',cloud);$('libraryNav').classList.toggle('active',!cloud)}
 const recipeLabels={'documented':'Documented hybrid','reference':'Weapon reference','edition-warning':'Edition warning','mod-only':'PC mod only'};
 const gameNames={bl1:'Borderlands 1 / GOTY',bl2:'Borderlands 2',tps:'The Pre-Sequel',bl3:'Borderlands 3'};
 const statLabels={damage:'Damage',accuracy:'Accuracy (%)',fireRate:'Fire rate',reloadTime:'Reload (s)',magazineSize:'Magazine'};
@@ -97,13 +97,16 @@ function renderRecipeDetail(r){
    notice('Unresolved addition plan saved locally. No new weapon or edited save file was generated.');
   }
  });
+ const keep=el('button','button secondary','Save reference to My Armory');
+ keep.onclick=()=>task(keep,async()=>{await api('armory/entries',{game:r.game,title:r.name,state:'reference',recipeId:r.id,category:r.weaponType||'',provenance:'Pandora recipe catalog'});notice('Reference saved to your private Armory. No save changed.')});
+ box.append(keep);
  box.append(add,el('p','small',!usable?'Edition-warning and PC-mod references cannot be planned.':preview?'Demonstration only: sample inventory resets when switching games.':parsed?'Plan only. Native item IDs and insertion are not verified.':'Open a matching character save or game preview to continue.'));
 }
 async function openRecipes(){
  const r=await api('recipes');recipes=r.entries;if(r.textWarning)notice(r.textWarning,true);
  if(state.data?.game.id)$('recipeGame').value=state.data.game.id;
  $('recipeContext').textContent=state.data?(state.example?'Sample mode · '+gameNames[state.data.game.id]+' · no file changes.':'Selected save · '+gameNames[state.data.game.id]+' · additions are unresolved plans only.'):'Catalog only · open a character or sample to plan an addition.';
- show($('recipePanel'),true);show($('workspace'),false);show($('cloudPanel'),false);$('recipeNav').classList.add('active');$('libraryNav').classList.remove('active');$('cloudNav').classList.remove('active');renderRecipes()
+ show($('armoryPanel'),false);$('armoryNav').classList.remove('active');show($('recipePanel'),true);show($('workspace'),false);show($('cloudPanel'),false);$('recipeNav').classList.add('active');$('libraryNav').classList.remove('active');$('cloudNav').classList.remove('active');renderRecipes()
 }
 $('recipeNav').onclick=()=>task($('refresh'),openRecipes);
 $('addWeapon').onclick=()=>task($('refresh'),openRecipes);
@@ -176,4 +179,35 @@ $('nativeInspect').onclick=()=>task($('nativeInspect'),()=>openSave(state.saves.
 $('roundtrip').onclick=()=>task($('roundtrip'),async()=>{const r=await api('roundtrip',{id:state.selected,format:state.format});notice(r.parsed?(r.parsed.identical?'Roundtrip is byte-identical. No output was retained.':'Roundtrip differs. Do not edit or restore this save.'):(r.note||'No result.'),!r.parsed?.identical)});
 $('demo').onclick=demo;$('emptyDemo').onclick=demo;
 $('search').oninput=renderItems;
+let armoryEntries=[], armorySelection=null;
+async function loadArmory(){armoryEntries=(await api('armory')).entries;renderArmory()}
+async function openArmory(){navigate(false);show($('workspace'),false);show($('armoryPanel'),true);$('libraryNav').classList.remove('active');$('armoryNav').classList.add('active');$('crumb').textContent='My Armory';await loadArmory()}
+function armoryField(parent,label,name,value='',multiline=false){
+ const l=el('label','armory-field',label),input=el(multiline?'textarea':'input');input.name=name;input.value=value;l.append(input);parent.append(l);return input
+}
+function renderArmory(){
+ const box=$('armoryList');box.replaceChildren();const q=$('armorySearch').value.toLowerCase(),game=$('armoryGame').value;
+ const add=el('button','recipe-row','＋ Store an opaque code');add.onclick=()=>{armorySelection=null;renderArmory()};box.append(add);
+ const visible=armoryEntries.filter(e=>(!game||e.game===game)&&(!$('armoryFavorites').checked||e.favorite)&&[e.title,e.notes,e.provenance,...e.tags].join(' ').toLowerCase().includes(q));
+ for(const e of visible){const b=el('button','recipe-row'+(e.id===armorySelection?' selected':''));b.append(el('strong','',(e.favorite?'★ ':'')+e.title),el('span','small',gameNames[e.game]+' · '+e.state));b.onclick=()=>{armorySelection=e.id;renderArmory()};box.append(b)}
+ const e=armoryEntries.find(e=>e.id===armorySelection);const detail=$('armoryDetail');detail.replaceChildren();detail.append(el('h2','',e?'Edit Armory entry':'Store an opaque code'));
+ const form=el('div','armory-form');detail.append(form);
+ let gameInput,code;
+ if(!e){const label=el('label','armory-field','Game');gameInput=el('select');for(const [id,name] of Object.entries(gameNames)){const opt=el('option','',name);opt.value=id;gameInput.append(opt)}gameInput.value=game||'bl1';label.append(gameInput);form.append(label)}
+ else{form.append(el('p','small',gameNames[e.game]+' · '+e.state));if(e.recipeId)form.append(el('p','small','Catalog reference: '+e.recipeId))}
+ const name=armoryField(form,'Title','title',e?.title||'');
+ if(!e||e.code!==null){code=armoryField(form,'Opaque code (unverified)','code',e?.code||'',true);if(e)code.readOnly=true}
+ const notes=armoryField(form,'Notes','notes',e?.notes||'',true),tags=armoryField(form,'Tags (comma separated)','tags',e?.tags.join(', ')||'');
+ const category=armoryField(form,'Category (optional)','category',e?.category||''),rarity=armoryField(form,'Rarity (optional, self-described)','rarity',e?.rarity||'');
+ const favLabel=el('label','','Favorite'),fav=el('input');fav.type='checkbox';fav.checked=e?.favorite||false;favLabel.prepend(fav);form.append(favLabel);
+ const save=el('button','button primary',e?'Save changes':'Store code');detail.append(save);
+ save.onclick=()=>task(save,async()=>{const fields={title:name.value,notes:notes.value,tags:tags.value.split(',').map(t=>t.trim()).filter(Boolean),category:category.value,rarity:rarity.value,favorite:fav.checked};
+ const saved=e?await api('armory/update',{id:e.id,changes:fields}):await api('armory/entries',{...fields,game:gameInput.value,state:'opaque-unverified',code:code.value,provenance:'User supplied'});armorySelection=saved.id;await loadArmory();notice('Saved to private Armory.')});
+ if(e){const del=el('button','button secondary','Delete entry');del.onclick=()=>task(del,async()=>{if(!confirm('Delete this Armory entry? Your savegames are not affected.'))return;await api('armory/delete',{id:e.id,confirm:true});armorySelection=null;await loadArmory()});detail.append(del)}
+ detail.append(el('p','small','No native decoding or insertion. User-provided metadata is not verified game data.'))
+}
+$('armoryNav').onclick=()=>task($('refresh'),openArmory);
+$('armorySearch').oninput=renderArmory;$('armoryGame').onchange=renderArmory;$('armoryFavorites').onchange=renderArmory;
+$('armoryExport').onclick=()=>task($('armoryExport'),async()=>{const data=await api('armory/export');const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='pandora-armory.private.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice('Private export prepared. Keep it out of public repositories.')});
+$('armoryImport').onchange=()=>task($('refresh'),async()=>{const f=$('armoryImport').files[0];if(!f)return;$('armoryImport').value='';const box=$('armoryImportPreview');box.replaceChildren();show(box,false);if(f.size>4*1024*1024)throw Error('Collection exceeds 4 MiB.');const bundle=JSON.parse(await f.text());const preview=await api('armory/import',{bundle,confirm:false});box.append(el('h3','','Import preview: '+preview.count+' entries'),el('p','small','Duplicates stay separate. No entry is verified by importing it.'));for(const e of preview.entries)box.append(el('p','small',gameNames[e.game]+' · '+e.title));const apply=el('button','button primary','Confirm import'),cancel=el('button','button secondary','Cancel');box.append(apply,cancel);show(box,true);cancel.onclick=()=>{box.replaceChildren();show(box,false)};apply.onclick=()=>task(apply,async()=>{await api('armory/import',{bundle,confirm:true});box.replaceChildren();show(box,false);await loadArmory();notice('Collection imported. No saves changed.')})});
 refresh().catch(e=>notice(e.message,true));

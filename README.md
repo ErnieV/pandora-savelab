@@ -26,6 +26,8 @@ WillowTree is the first editing backend. A [standalone GPL headless .NET 10 engi
 
 The [local UI](docs/local-ui.md) brings the save library, Xbox gamerpic lookup, raw cloud export and inventory inspector into a single loopback workspace. Edit plans are local drafts; binary save editing is not enabled.
 
+[My Armory](docs/ps03-status.md) stores private references and opaque user-supplied codes across all four games, independent of savegames. Local search, tags, favorites and confirmed JSON import/export are implemented; no native gear insertion.
+
 Build a private searchable weapon data catalog from authorized local sources with [pandora-catalog](docs/local-catalog.md). The public repository contains the importer and pinned source inventory, not game data dumps.
 
 The [weapon recipe catalog](docs/weapon-recipes.md) lists documented hybrids, edition warnings, PC-mod research and god-roll references in the UI. The compact original weapon cards and Add weapon workflow cover all four games; sample additions work in memory, real saves only produce non-executable addition plans. No executable presets or Xbox compatibility are claimed.

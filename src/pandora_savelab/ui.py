@@ -17,6 +17,7 @@ from . import ui_cloud
 from .editor_engine import select_adapter, EngineConfig
 from .editor_model import editor_catalog, preview_model
 from .gear_contract import inspection_contract
+from .armory import Armory, MAX_BUNDLE
 from .local_catalog import part_texts
 from .weapon_cards import catalog as recipe_catalog, recipe_card, local_card_texts, attach_part_texts
 from .offline import inspect_file, verify_export, atom_path, ValidationError, hash_file
@@ -30,6 +31,7 @@ class Workspace:
         self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.engine = engine.expanduser().resolve()
         self.config = config or EngineConfig()
+        self.armory = Armory(self.root / "armory.sqlite3")
         for name in ('local', 'exports', 'drafts'):
             self.root.joinpath(name).mkdir(mode=0o700, exist_ok=True)
 
@@ -189,6 +191,12 @@ def handler(workspace, token):
                 if self.path == '/': data = data.replace(b'__LOCAL_TOKEN__', token.encode())
                 return self.send(200, data, mime)
             if not self.authorized(): return self.send(403, {'error': 'Local session required.'})
+            if self.path in ('/api/armory', '/api/armory/export'):
+                try:
+                    return self.send(200, workspace.armory.export() if self.path.endswith('/export')
+                                     else {'entries': workspace.armory.search()})
+                except (ValidationError, OSError, sqlite3.Error):
+                    return self.send(400, {'error': 'Private Armory could not be opened.'})
             if self.path == '/api/editor-catalog': return self.send(200, editor_catalog())
             if self.path == '/api/recipes':
                 data = recipe_catalog()
@@ -209,10 +217,17 @@ def handler(workspace, token):
                 data = self.rfile.read(size)
                 if self.path == '/api/import':
                     return self.send(200, {'id': workspace.import_save(self.headers.get('X-File-Name', 'save.sav'), data)})
-                if size > 65536: raise ValidationError('Request too large.')
+                if size > (MAX_BUNDLE if self.path == '/api/armory/import' else 65536): raise ValidationError('Request too large.')
                 body = json.loads(data or b'{}')
                 if not isinstance(body, dict): raise ValidationError('Invalid request.')
-                if self.path == '/api/preview': result = preview_model(body.get('game'))
+                if self.path == '/api/armory/search': result = {'entries': workspace.armory.search(body)}
+                elif self.path == '/api/armory/entries': result = workspace.armory.create(body)
+                elif self.path == '/api/armory/update': result = workspace.armory.update(body.get('id'), body.get('changes'))
+                elif self.path == '/api/armory/delete':
+                    if body.get('confirm') is not True: raise ValidationError('Confirm entry deletion.')
+                    result = workspace.armory.delete(body.get('id'))
+                elif self.path == '/api/armory/import': result = workspace.armory.import_bundle(body.get('bundle'), body.get('confirm', False))
+                elif self.path == '/api/preview': result = preview_model(body.get('game'))
                 elif self.path == '/api/profile': result = ui_cloud.profile()
                 elif self.path == '/api/titles': result = ui_cloud.list_titles()
                 elif self.path == '/api/export':

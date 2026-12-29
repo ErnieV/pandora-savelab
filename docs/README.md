@@ -1,6 +1,8 @@
 # Documentation
 
 - [PS-01 status and redacted evidence collector](ps01-status.md): actual Xbox feasibility, CI evidence and owner-controlled two-export procedure.
+- [PS-02 shared contract](ps02-status.md): engine/document identity and explicit read-only capabilities.
+- [PS-03 My Armory](ps03-status.md): private persistent collection and API.
 - [First run on macOS](first-run.md): install, offline checks, and optional controlled cloud-export experiment.
 - [Roadmap](roadmap.md): phases and go/no-go gates.
 - [Implementation plan — shared editor capabilities](implementation-plan.md): ordered work packages, contracts, acceptance criteria and releases.

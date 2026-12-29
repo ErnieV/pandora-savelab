@@ -57,3 +57,9 @@ The UI API, file import, draft preservation, and session token enforcement are c
 For red text and special abilities, see [weapon text sources and optional private text overlay](weapon-texts.md).
 
 The optional [private catalog builder](local-catalog.md) indexes authorized local data in SQLite; matching native part texts are displayed during inspection.
+
+## My Armory
+
+The sidebar now includes a private collection of recipe references and opaque
+codes. See [PS-03 status](ps03-status.md) for usage, bounds, import/export and API.
+This collection never modifies an inventory or savegame.
