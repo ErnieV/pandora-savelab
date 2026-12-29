@@ -2,6 +2,7 @@
 
 - [First run on macOS](first-run.md): install, offline checks, and optional controlled cloud-export experiment.
 - [Roadmap](roadmap.md): phases and go/no-go gates.
+- [Implementation plan — shared editor capabilities](implementation-plan.md): ordered work packages, contracts, acceptance criteria and releases.
 - [Source research](research.md): inspected upstream files, pinning and reuse decisions.
 - [Architecture](architecture.md): separation of cloud and offline functions.
 - [Save format research](save-format.md): evidence collection, hypotheses and round-trip requirements.

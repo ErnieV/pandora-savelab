@@ -73,6 +73,8 @@ Only proceed if supported and permitted write access is confirmed. Never force a
 - [ ] Export proposed changes and review them before applying them locally.
 - [ ] Keep cloud functionality disabled by default.
 
+Detailed dependency-ordered backlog, capability gates and release milestones: [implementation plan](implementation-plan.md).
+
 Shared feature gaps and prioritized acceptance criteria: [cross-game editor audit](editor-feature-audit.md). After the real save feasibility gate, prioritize same-game code exchange and personal armory, validated gear insertion, inventory copy/move/delete and level sync on reviewed working copies; keep UI simple.
 
 No online competitive advantage, achievement manipulation, marketplace integration or public distribution of modified account data is a project goal.
