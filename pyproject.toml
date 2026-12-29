@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pandora-savelab"
+version = "0.1.0"
+description = "Read-only Xbox save research and local Borderlands save inspection"
+requires-python = ">=3.12"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.optional-dependencies]
+cloud = ["xbox-save-harvest @ git+https://github.com/ardax12/xbox-cloud-save-downloader.git@22a115878fec89010f3fd988666d2f5b2bcd273b"]
+
+[project.scripts]
+pandora = "pandora_savelab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

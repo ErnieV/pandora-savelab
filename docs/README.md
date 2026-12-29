@@ -1,0 +1,12 @@
+# Documentation
+
+- [First run on macOS](first-run.md): install, offline checks, and optional controlled cloud-export experiment.
+- [Roadmap](roadmap.md): phases and go/no-go gates.
+- [Source research](research.md): inspected upstream files, pinning and reuse decisions.
+- [Architecture](architecture.md): separation of cloud and offline functions.
+- [Save format research](save-format.md): evidence collection, hypotheses and round-trip requirements.
+- [Compatibility](compatibility.md): target editions and evidence matrix.
+- [Security and privacy](security.md): account, cloud, public repo and data-handling rules.
+- [Testing](testing.md): offline regression and future controlled tests.
+- [Weapon workshop](weapon-workshop.md): future local item editing design.
+- [Public issue template](research-record.md): how to share redacted test results.

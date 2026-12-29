@@ -1,0 +1,31 @@
+# Architecture and interfaces
+
+## Implemented
+
+- cli.py: command parsing, dispatch and exit status.
+- cloud.py: optional subprocess wrapper around the pinned upstream CLI; fixed actions (login, Borderlands listing, exact-ID raw export); no write or generic network command.
+- offline.py: streamed SHA-256, local v1 export verification, signature hints and binary comparison.
+- upstream_helpers.py: MIT pure functions from LoozyEditor.
+- tests/: synthetic regression fixtures, no network.
+
+All payloads remain on the user's machine and outside Git. A new export directory is required. The wrapper does not certify installed dependency integrity; install only the reviewed pinned revision in an isolated environment.
+
+## Future layers
+
+1. Read-only storage provider interface returning metadata and streamed bytes, independent of any game.
+2. Backup immutable by convention: content hash + raw manifest + original payload, with an isolated workspace copy for parsing.
+3. Format detector and per-version parser: explicit byte order and bounds, no fallback guesses for unsupported structures.
+4. Inventory domain model: typed symbolic references to part IDs, level and quality; no proprietary assets in the repo.
+5. Planned changes encoded separately from original saves, validated structurally before serialization.
+6. Restoration interface only after documented permission and testing gates; no implementation now.
+
+## Exit status
+
+0: command succeeded (verify: all checks passed).
+1: local verification found inconsistencies.
+2: invalid local input or file/process operation failure.
+Cloud commands return the upstream process status when launched successfully.
+
+## Trust boundaries
+
+Account session and upstream dependency are private local concerns. Remote metadata and save contents are untrusted bytes. Never deserialize arbitrary executable objects. A local manifest checksum is not a proof of remote origin, a supported format or future restoration.
