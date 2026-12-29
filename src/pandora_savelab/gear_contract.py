@@ -12,6 +12,8 @@ FORMATS = {
     'bl1-wsg': ('bl1', 'character', 'willowtree-headless'),
     'bl2-pc': ('bl2', 'character', 'gibbed-bl2'),
     'bl2-x360': ('bl2', 'character', 'gibbed-bl2'),
+    'tps-pc': ('tps', 'character', 'gibbed-tps'),
+    'tps-x360': ('tps', 'character', 'gibbed-tps'),
     'bl3-character': ('bl3', 'character', 'bl3-cli'),
     'bl3-profile': ('bl3', 'profile', 'bl3-cli'),
 }
@@ -19,6 +21,8 @@ CONTAINERS = {
     'bl1-wsg': ('weapons', 'items', 'bank'),
     'bl2-pc': ('weapons', 'items', 'bank'),
     'bl2-x360': ('weapons', 'items', 'bank'),
+    'tps-pc': ('weapons', 'items', 'bank'),
+    'tps-x360': ('weapons', 'items', 'bank'),
     'bl3-character': ('inventory',),
     'bl3-profile': ('sharedBank', 'lostLoot'),
 }

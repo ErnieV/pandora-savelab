@@ -12,12 +12,13 @@ from .editor_engine import EngineConfig, select_adapter, FORMATS
 def engine_options(command):
     command.add_argument('--bl3-python', type=Path, help='Python interpreter in reviewed BL3 venv')
     command.add_argument('--gibbed-engine', type=Path, help='locally built Gibbed.Headless.dll')
-    command.add_argument('--gibbed-libraries', type=Path, help='reviewed local Gibbed library directory')
+    command.add_argument('--gibbed-libraries', type=Path, help='reviewed local BL2 Gibbed library directory')
+    command.add_argument('--tps-libraries', type=Path, help='separate reviewed local TPS Gibbed library directory')
 
 
 def config_for(args):
     def expand(path): return path.expanduser().absolute() if path else None
-    return EngineConfig(expand(args.bl3_python), expand(args.gibbed_engine), expand(args.gibbed_libraries))
+    return EngineConfig(expand(args.bl3_python), expand(args.gibbed_engine), expand(args.gibbed_libraries), expand(args.tps_libraries))
 
 
 def parser() -> argparse.ArgumentParser:

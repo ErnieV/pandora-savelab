@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from pandora_savelab.bl3_worker import PIN, TYPES, preflight, project_document
-from pandora_savelab.editor_engine import EngineConfig, select_adapter, GIBBED_PIN
+from pandora_savelab.editor_engine import EngineConfig, select_adapter, GIBBED_PIN, TPS_PIN
 from pandora_savelab.editor_model import normalize_external
 from pandora_savelab.offline import ValidationError, signature
 
@@ -109,3 +109,46 @@ class NativeEngineTests(unittest.TestCase):
         adapter = select_adapter('GVAS hint',Path('unused'),format_id='bl3-profile')
         with self.assertRaises(ValidationError):
             adapter.command(Path('test.sav'),'inspect')
+
+
+    def test_tps_separate_namespace_and_libraries(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            engine = root/'bridge.dll'
+            engine.touch()
+            bl2, tps = root/'bl2', root/'tps'
+            bl2.mkdir()
+            tps.mkdir()
+            (bl2/'Gibbed.Borderlands2.FileFormats.dll').touch()
+            (tps/'Gibbed.BorderlandsOz.FileFormats.dll').touch()
+            path = root/'synthetic.sav'
+            path.write_bytes(b'synthetic raw payload')
+            config = EngineConfig(gibbed_engine=engine, gibbed_libraries=bl2, tps_libraries=tps)
+            a = select_adapter('unknown', engine, config, 'tps-pc')
+            self.assertEqual(a.revision,TPS_PIN)
+            self.assertEqual(a.contract_identity().game,'tps')
+            self.assertEqual(a.command(path,'inspect'),['dotnet',str(engine.resolve()),'tps','inspect','PC',str(path.resolve()),str(tps.resolve())])
+            b = select_adapter('unknown',engine,config,'bl2-pc')
+            self.assertEqual(b.command(path,'inspect')[2:4],['inspect','PC'])
+            c = select_adapter('unknown',engine,config,'tps-x360')
+            self.assertEqual(c.command(path,'roundtrip')[2:5],['tps','roundtrip','X360'])
+            self.assertFalse(EngineConfig(gibbed_engine=engine,gibbed_libraries=bl2,tps_libraries=bl2).available()['tps'])
+            with self.assertRaises(ValidationError):
+                select_adapter('possible Xbox 360 package',engine,config,'tps-x360')
+            sha = hashlib.sha256(path.read_bytes()).hexdigest()
+            native = dict(schemaVersion=1,engine='gibbed-tps',engineRevision=TPS_PIN,
+                          documentKind='character',sourceSha256=sha,platformConfirmed=False,
+                          selectedPlatform='PC',containers={'weapons':[
+                              {'nativeCollection':'PackedWeaponData','nativeIndex':0,'name':'Opaque'}],
+                              'items':[],'bank':[]})
+            with patch('pandora_savelab.editor_engine.subprocess.run') as run:
+                run.return_value = subprocess.CompletedProcess([],0,json.dumps(native),'')
+                view = a.project(a.inspect(path,'inspect'))
+                self.assertEqual(view['game']['id'],'tps')
+                self.assertFalse(view['game']['capabilities']['writeLocal'])
+                self.assertFalse(view['game']['capabilities']['draft'])
+                with self.assertRaises(ValidationError):
+                    b.inspect(path,'inspect')
+                with self.assertRaises(ValidationError):
+                    c.inspect(path,'inspect')
+                self.assertEqual(path.read_bytes(),b'synthetic raw payload')

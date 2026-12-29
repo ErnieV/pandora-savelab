@@ -43,3 +43,4 @@ jobs:
         env:
           PYTHONPATH: src
       - run: dotnet build engines/gibbed-headless/Gibbed.Headless.csproj -c Release
+      - run: dotnet run --project engines/gibbed-headless/Gibbed.Headless.csproj -c Release --no-build -- self-test

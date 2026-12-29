@@ -22,7 +22,7 @@ python -m unittest discover -s tests -v
 
 For user-authorized read-only cloud experiments, see [the Mac setup and test guide](docs/first-run.md). The optional `cloud` extra pins the upstream downloader; install it only after review. Local tools require no credentials or third-party dependencies.
 
-WillowTree is the first editing backend. A [standalone GPL headless .NET 10 engine](engines/willowtree-headless/README.md) compiles and passes synthetic tests on Linux; native macOS CI and actual console save compatibility remain to be verified. The [file handoff](docs/willowtree-integration.md) is also implemented.
+WillowTree is the first editing backend. A [standalone GPL headless .NET 10 engine](engines/willowtree-headless/README.md) compiles and passes synthetic tests on Linux, macOS and Windows; actual console save compatibility remains to be verified. The [file handoff](docs/willowtree-integration.md) is also implemented.
 
 The [local UI](docs/local-ui.md) brings the save library, Xbox gamerpic lookup, raw cloud export and inventory inspector into a single loopback workspace. Edit plans are local drafts; binary save editing is not enabled.
 
@@ -32,7 +32,7 @@ Build a private searchable weapon data catalog from authorized local sources wit
 
 The [weapon recipe catalog](docs/weapon-recipes.md) lists documented hybrids, edition warnings, PC-mod research and god-roll references in the UI. The compact original weapon cards and Add weapon workflow cover all four games; sample additions work in memory, real saves only produce non-executable addition plans. No executable presets or Xbox compatibility are claimed.
 
-The [universal editor design](docs/universal-editor.md) now uses a shared view model across BL1, BL2, The Pre-Sequel, and BL3. BL1 is wired; optional BL3 character/profile and BL2 bridge integration candidates require external setup and verification. TPS remains preview-only. See [native engine setup](docs/native-engines.md).
+The [universal editor design](docs/universal-editor.md) now uses a shared view model across BL1, BL2, The Pre-Sequel, and BL3. BL1 is wired; optional BL3 character/profile and separate BL2/TPS bridge integration candidates require external setup. BL3 pinned synthetic CI passed; actual native BL2/TPS library execution and console compatibility remain unverified. See [native engine setup](docs/native-engines.md).
 
 See [cross-game editor feature audit](docs/editor-feature-audit.md) for missing shared workflows and the separate TPS source, and the [implementation plan](docs/implementation-plan.md) for the prioritized work packages, acceptance tests and release gates.
 

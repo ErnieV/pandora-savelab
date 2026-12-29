@@ -28,8 +28,8 @@ GAMES = {
             'itemFields': [field('level', 'Required level'), field('opLevel', 'OP requirement'),
                            field('manufacturer', 'Manufacturer'), field('rarity', 'Rarity')],
             'secondaryColumn': 'opLevel', 'containers': ['weapons', 'items', 'bank']},
-    'tps': {'label': 'Borderlands: The Pre-Sequel', 'engine': 'BL2/TPS parser (planned)',
-            'state': 'preview only; adapter not implemented',
+    'tps': {'label': 'Borderlands: The Pre-Sequel', 'engine': 'Gibbed TPS local bridge',
+            'state': 'synthetic preview; separate TPS bridge requires compatible libraries',
             'characterFields': [field('moonstone', 'Moonstones'), field('skillPoints', 'Skill points')],
             'itemFields': [field('level', 'Required level'), field('manufacturer', 'Manufacturer'),
                            field('rarity', 'Rarity')],
@@ -84,10 +84,10 @@ def normalize_bl1(native):
 
 def normalize_external(native, game):
     """External engines project only observed fields; preserve native identity."""
-    if game not in ('bl2', 'bl3') or native.get('schemaVersion') != 1:
+    if game not in ('bl2', 'tps', 'bl3') or native.get('schemaVersion') != 1:
         raise ValidationError('Unsupported external response schema.')
     kind = native.get('documentKind')
-    if game == 'bl2' and kind == 'character':
+    if game in ('bl2', 'tps') and kind == 'character':
         groups = ['weapons', 'items', 'bank']
     elif game == 'bl3' and kind == 'character':
         groups = ['inventory']
@@ -102,16 +102,17 @@ def normalize_external(native, game):
     meta['state'] = 'Read-only native inspection; Xbox compatibility unverified'
     meta['capabilities'].update(inspect=True, roundtrip=True)
     meta['containers'] = groups
-    if game == 'bl2':
+    if game in ('bl2', 'tps'):
         meta['itemFields'].append(field('rawGrade', 'Raw manufacturer grade'))
-        meta['characterFields'].append(field('skillPoints', 'Skill points'))
+        if game == 'bl2': meta['characterFields'].append(field('skillPoints', 'Skill points'))
     if kind == 'profile':
         meta['characterFields'] = [field('goldenKeys', 'Golden keys'), field('diamondKeys', 'Diamond keys')]
     result = {'schemaVersion': SCHEMA_VERSION, 'game': meta, 'documentKind': kind,
               'preview': False, 'character': dict(native.get('character', {})),
               'sourceSha256': native.get('sourceSha256'), 'containers': {}}
+    seen = set()
     for group in groups:
-        rows, seen = [], set()
+        rows = []
         for record in containers[group]:
             index = record.get('nativeIndex')
             collection = record.get('nativeCollection', group)

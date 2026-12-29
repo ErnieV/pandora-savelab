@@ -47,3 +47,7 @@ pandora native-inspect /path/to/own.sav --format bl2-pc \
 The repo's .NET CI builds the reflection bridge on Linux/macOS/Windows;
 that alone does not validate execution with native libraries. No native
 Gibbed parse was run during this change.
+
+## Separate TPS adapter
+
+The same executable has a distinct `tps inspect|roundtrip PC|X360 save library-directory` invocation that loads only the Oz namespace from the reviewed TPS directory. `self-test` verifies synthetic projection and checksum, not native libraries. See [PS-09 status](../../docs/ps09-status.md).

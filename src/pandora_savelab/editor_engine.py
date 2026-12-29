@@ -13,7 +13,8 @@ from .gear_contract import EngineIdentity, digest
 
 WILLOWTREE_PIN = '8382be2368de2fc7119707d7ae5e856965912eee'
 GIBBED_PIN = 'e7afdaf45265024725d55d9d19dfee5ce077ff2b'
-FORMATS = ('auto', 'bl3-character', 'bl3-profile', 'bl2-pc', 'bl2-x360')
+TPS_PIN = '9be5c2d368ffee0ac9d7034c393700cc7a71a3ae'
+FORMATS = ('auto', 'bl3-character', 'bl3-profile', 'bl2-pc', 'bl2-x360', 'tps-pc', 'tps-x360')
 
 
 class InspectionAdapter(Protocol):
@@ -27,12 +28,18 @@ class EngineConfig:
     bl3_python: Path | None = None
     gibbed_engine: Path | None = None
     gibbed_libraries: Path | None = None
+    tps_libraries: Path | None = None
 
     def available(self):
+        separate = not (self.gibbed_libraries and self.tps_libraries and
+                        self.gibbed_libraries.resolve() == self.tps_libraries.resolve())
         return {'bl3': bool(self.bl3_python and self.bl3_python.is_file()),
                 'bl2': bool(self.gibbed_engine and self.gibbed_engine.is_file()
                             and self.gibbed_libraries and
-                            (self.gibbed_libraries / 'Gibbed.Borderlands2.FileFormats.dll').is_file())}
+                            (self.gibbed_libraries / 'Gibbed.Borderlands2.FileFormats.dll').is_file()),
+                'tps': bool(separate and self.gibbed_engine and self.gibbed_engine.is_file()
+                            and self.tps_libraries and
+                            (self.tps_libraries / 'Gibbed.BorderlandsOz.FileFormats.dll').is_file())}
 
 
 class WillowTreeAdapter:
@@ -82,10 +89,10 @@ class ExternalAdapter:
     def __init__(self, config: EngineConfig, format_id: str):
         self.config = config
         self.format_id = format_id
-        self.game = 'bl3' if format_id.startswith('bl3-') else 'bl2'
+        self.game = format_id.split('-', 1)[0]
         self.kind = 'profile' if format_id == 'bl3-profile' else 'character'
-        self.revision = BL3_PIN if self.game == 'bl3' else GIBBED_PIN
-        self.identity = 'bl3-cli' if self.game == 'bl3' else 'gibbed-bl2'
+        self.revision = {'bl3': BL3_PIN, 'bl2': GIBBED_PIN, 'tps': TPS_PIN}[self.game]
+        self.identity = {'bl3': 'bl3-cli', 'bl2': 'gibbed-bl2', 'tps': 'gibbed-tps'}[self.game]
 
     def contract_identity(self):
         return EngineIdentity(self.game, self.format_id, self.kind, self.identity, self.revision)
@@ -100,9 +107,11 @@ class ExternalAdapter:
             return [os.path.abspath(self.config.bl3_python), '-I',
                     str(Path(__file__).with_name('bl3_worker.py').resolve()), action,
                     self.kind, str(path.resolve())]
-        return ['dotnet', str(self.config.gibbed_engine.resolve()), action,
-                'PC' if self.format_id == 'bl2-pc' else 'X360',
-                str(path.resolve()), str(self.config.gibbed_libraries.resolve())]
+        libraries = self.config.tps_libraries if self.game == 'tps' else self.config.gibbed_libraries
+        prefix = ['tps'] if self.game == 'tps' else []
+        return ['dotnet', str(self.config.gibbed_engine.resolve()), *prefix, action,
+                'PC' if self.format_id.endswith('-pc') else 'X360',
+                str(path.resolve()), str(libraries.resolve())]
 
     def inspect(self, path, action):
         if not path.is_file() or not 0 < path.stat().st_size <= 16 * 1024 * 1024:
@@ -123,7 +132,7 @@ class ExternalAdapter:
                 or data.get('documentKind') != self.kind or data.get('sourceSha256') != before
                 or data.get('platformConfirmed') is not False or hash_file(path)[0] != before):
             raise ValidationError('Backend response did not match selected engine or original hash.')
-        if self.game == 'bl2' and data.get('selectedPlatform') != ('PC' if self.format_id == 'bl2-pc' else 'X360'):
+        if self.game in ('bl2', 'tps') and data.get('selectedPlatform') != ('PC' if self.format_id.endswith('-pc') else 'X360'):
             raise ValidationError('Backend platform selection mismatch.')
         if action == 'roundtrip':
             if (not digest(data.get('serializedSha256')) or type(data.get('identical')) is not bool or data['identical'] != (proc.returncode == 0)
@@ -143,6 +152,6 @@ def select_adapter(signature_hint: str, engine: Path, config: EngineConfig | Non
         return WillowTreeAdapter(engine) if signature_hint.startswith('WSG') else None
     if format_id.startswith('bl3-') and not signature_hint.startswith('GVAS'):
         raise ValidationError('Selected BL3 type requires a raw GVAS payload.')
-    if format_id.startswith('bl2-') and signature_hint != 'unknown':
-        raise ValidationError('Selected BL2 type requires an unwrapped native payload.')
+    if format_id.startswith(('bl2-', 'tps-')) and signature_hint != 'unknown':
+        raise ValidationError('Selected Gibbed type requires an unwrapped native payload.')
     return ExternalAdapter(config or EngineConfig(), format_id)

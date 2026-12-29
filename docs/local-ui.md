@@ -31,7 +31,7 @@ It opens a browser automatically; use --no-browser to only print the local URL. 
 
 ## Multi-game preview
 
-Choose Explore sample data, then select Borderlands 1, 2, The Pre-Sequel or 3. The same screens render different fields and containers from the common model. BL3 shows profile-owned bank and lost loot separately. All sample data is synthetic, all file writes from previews are disabled (sample additions are in-memory only), and BL1 raw WSG is wired, and optional BL2/BL3 format selectors now invoke the experimental external adapters when configured. See [universal editor](universal-editor.md) and [native engine setup](native-engines.md).
+Choose Explore sample data, then select Borderlands 1, 2, The Pre-Sequel or 3. The same screens render different fields and containers from the common model. BL3 shows profile-owned bank and lost loot separately. All sample data is synthetic, all file writes from previews are disabled (sample additions are in-memory only), and BL1 raw WSG is wired, and optional BL2/TPS/BL3 format selectors now invoke the experimental external adapters when configured. See [universal editor](universal-editor.md) and [native engine setup](native-engines.md).
 
 ## Weapon recipes
 

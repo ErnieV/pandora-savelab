@@ -88,3 +88,5 @@ and native verification. See the [ordered implementation plan](implementation-pl
 and [Armory status](ps03-status.md); later mutation and restore gates remain closed.
 
 PS-04 BL1 text exchange and the PS-05 offline evidence subset now have separate implementation records. Full candidate validation and PS-06 insertion are still gated by an authorized target save and format-specific compatibility evidence. See [PS-05 status](ps05-status.md).
+
+PS-06/07/08 mutation packages remain blocked; PS-09 independent TPS routing and synthetic engine verification have progressed. Actual compatible BL2/TPS libraries and authorized target documents are still required. See [PS-09 status](ps09-status.md).

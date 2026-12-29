@@ -115,6 +115,8 @@ See [PS-05 offline evidence checker](ps05-status.md) for implemented reference r
 
 ## PS-06 — transaction and first insertion
 
+**Blocked at G2 and full PS-05 native validation**; see [PS-06/07/08 gates and PS-09 independent progress](ps09-status.md).
+
 - Only an explicitly supported engine can prepare a native plan after G2. Source hash and opaque native record fingerprint protect against stale selection; check again immediately before commit. Drafts are nonexecutable until all required validation passes. Scope limited to one document/one item at first.
 - Show a concise before/after preview: target character/container, gear identity, required level, changed counts, equipped/slot impacts, validated/unknown fields, source SHA and proposed change. Require explicit Apply to copy.
 - Copy/serialize in a fresh private staging directory; never overwrite input native bytes. Commit the new file to a fresh local workspace identifier only after strict reparse and format-specific comparison. Compare entire native preserved state including opaque bytes/order and unaffected progression (not just display fields). Where fields cannot be verified as preserved, fail closed. Use atomic publication; on failure leave previous and original unchanged, discard incomplete candidate safely and record a sanitized diagnostic.

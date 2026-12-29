@@ -51,3 +51,7 @@ confirmation, and no native insertion capability is granted. See
 ### Gear exchange and candidate evidence (PS-04/05)
 
 The GPL engine owns the strict BL1 text exchange codec. The MIT Python gateway uses private stdin and verifies the returned namespace, flags and canonical text. The candidate checker performs read-only exact reference lookups in the local catalog; all native validation and mutation remain disabled. See [PS-05](ps05-status.md).
+
+### Explicit TPS engine routing (PS-09)
+
+The read-only Gibbed reflection executable selects BL2 or TPS namespace and revision explicitly, with separate library directories and PC/legacy X360 settings. No game inference from compression or wrapper. See [PS-09](ps09-status.md).

@@ -6,7 +6,7 @@ the first Series S target; new engines must not delay that feasibility gate.
 
 ## Source-level findings
 
-For the complementary feature comparison and separate zlib Gibbed TPS source (BorderlandsOz), see [cross-game feature gap audit](editor-feature-audit.md). Native TPS integration is not implemented.
+For the complementary feature comparison and separate zlib Gibbed TPS source (BorderlandsOz), see [cross-game feature gap audit](editor-feature-audit.md). A separate read-only TPS integration candidate is now wired; native library execution remains unverified.
 
 The following files were actually read using GitHub's file API. Blob SHAs
 identify the inspected content (not a pinned repository revision). No code
@@ -188,5 +188,5 @@ files and all-or-nothing publication of a new workspace result.
 5. Native code import and approved part catalog mapping, then recipes.
 6. Optional Xbox restoration only after separate documented gates.
 
-No live Xbox access, upstream BL2/BL3 execution, or native save write has
+No live Xbox access, native BL2/TPS library execution, or native save write has
 been performed for this change.
