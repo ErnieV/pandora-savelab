@@ -15,12 +15,16 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 pandora --help
+# Optional local UI after building the headless engine
+pandora ui
 python -m unittest discover -s tests -v
 ```
 
 For user-authorized read-only cloud experiments, see [the Mac setup and test guide](docs/first-run.md). The optional `cloud` extra pins the upstream downloader; install it only after review. Local tools require no credentials or third-party dependencies.
 
 WillowTree is the first editing backend. A [standalone GPL headless .NET 10 engine](engines/willowtree-headless/README.md) compiles and passes synthetic tests on Linux; native macOS CI and actual console save compatibility remain to be verified. The [file handoff](docs/willowtree-integration.md) is also implemented.
+
+The [local UI](docs/local-ui.md) brings the save library, Xbox gamerpic lookup, raw cloud export and inventory inspector into a single loopback workspace. Edit plans are local drafts; binary save editing is not enabled.
 
 See [documentation index](docs/README.md), [roadmap](docs/roadmap.md) and [contributor / agent guidance](AGENTS.md).
 

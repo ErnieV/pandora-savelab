@@ -61,6 +61,8 @@ Only proceed if supported and permitted write access is confirmed. Never force a
 
 ### Phase 5 — Optional weapon workshop
 
+- [x] Local save manager and inventory inspector with synthetic preview and draft-only edit plans.
+
 - [ ] Local character and inventory browser.
 - [ ] Search and filter items by their game properties.
 - [ ] Validate compatible game-item combinations and level requirements.

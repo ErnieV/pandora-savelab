@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="pandora-token" content="__LOCAL_TOKEN__"><title>Pandora SaveLab</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">P<span>.</span></div><div>PANDORA<small>SAVE LAB</small></div></div>
+ <div class="account"><div class="avatar" id="avatar">X</div><div class="account-text"><strong id="gamertag">Local account</strong><small id="accountStatus">Offline workspace</small></div><button id="profile" class="icon-btn" title="Refresh Xbox profile" aria-label="Refresh Xbox profile">↻</button></div>
+ <nav><button class="nav active" id="libraryNav"><span>▤</span> Save library</button><button class="nav" id="cloudNav"><span>☁</span> Xbox cloud</button></nav>
+ <div class="section-label">YOUR SAVES <span id="saveCount">0</span></div>
+ <div id="saveList" class="saves"></div>
+ <label class="import button secondary">＋ Import save<input type="file" id="importFile" accept=".sav,.bin,application/octet-stream"></label>
+ <div class="side-bottom"><button id="demo" class="text-btn">Explore sample data</button><p><span class="dot"></span> Local workspace · read only</p></div>
+</aside>
+<main>
+<header><div class="breadcrumb">Save library <span> / </span><span id="crumb">Overview</span></div><div class="top-actions"><span class="status" id="engineStatus"><i></i> Engine status</span><button class="button secondary" id="refresh">Refresh</button></div></header>
+<div id="cloudPanel" class="cloud-panel hidden"><div class="panel-heading"><div><h2>Xbox cloud</h2><p>Discover Borderlands saves on your signed-in account.</p></div><button class="button primary" id="discover">Find games</button></div><div id="cloudHint" class="callout">Sign in locally using <code>pandora cloud-login</code>, then refresh your Xbox profile. Cloud exports never change your console saves.</div><div id="titles"></div></div>
+<section id="workspace">
+<div class="hero"><div><div class="eyebrow" id="source">LOCAL WORKSPACE</div><h1 id="character">Save library</h1><p id="subtitle">Import a save or discover your Xbox cloud backups.</p></div><div class="hero-actions"><button class="button secondary hidden" id="roundtrip">Test roundtrip</button><span class="pill" id="saveStatus">No save selected</span></div></div>
+<div class="metrics hidden" id="metrics"><div><span>LEVEL</span><strong id="level">—</strong></div><div><span>CASH</span><strong id="cash">—</strong></div><div><span>BACKPACK</span><strong id="backpack">—</strong></div><div><span>EXPERIENCE</span><strong id="experience">—</strong></div></div>
+<div id="empty" class="empty"><div class="empty-mark">▤</div><h2>Open your first save</h2><p>Choose an exported WSG payload or import a local save. Pandora preserves the original and opens a read-only inventory view.</p><label class="button primary" for="importFile">Import save</label><button class="button secondary" id="emptyDemo">Preview sample</button></div>
+<div id="detail" class="detail hidden">
+ <section class="inventory panel"><div class="panel-heading"><div><h2>Inventory</h2><p id="inventoryCount">0 items</p></div><input id="search" type="search" placeholder="Search parts or level…" aria-label="Search inventory"></div>
+ <div class="tabs" role="tablist"><button class="active" data-kind="weapons">Weapons <span id="weaponsCount">0</span></button><button data-kind="items">Items <span id="itemsCount">0</span></button><button data-kind="bank">Bank <span id="bankCount">0</span></button></div>
+ <div class="table-head"><span>ITEM / PART REFERENCE</span><span>LEVEL</span><span>QUALITY</span></div><div id="items" class="item-list"></div>
+ </section>
+ <section class="panel inspector"><div class="panel-heading"><div><h2>Item inspector</h2><p id="itemSubtitle">Select an inventory item</p></div><span class="pill">DRAFT</span></div><div id="itemDetail" class="inspector-empty">Select an item to inspect its parts and plan an offline change.</div></section>
+</div>
+</section>
+<div id="message" class="callout global-message hidden" role="status"></div>
+<footer><span>Original saves are never overwritten.</span><span>WillowTree Headless · Pandora SaveLab</span></footer>
+</main></div>
+</body></html>

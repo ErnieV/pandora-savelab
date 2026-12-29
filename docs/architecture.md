@@ -31,3 +31,5 @@ Cloud commands return the upstream process status when launched successfully.
 ## Trust boundaries
 
 Account session and upstream dependency are private local concerns. Remote metadata and save contents are untrusted bytes. Never deserialize arbitrary executable objects. A local manifest checksum is not a proof of remote origin, a supported format or future restoration.
+
+The optional local UI (ui.py, ui_cloud.py, web/) connects the existing provider and separate engine using only a loopback server and explicit opt-in account actions. Drafts are JSON sidecars, not modified saves. See local-ui.md.

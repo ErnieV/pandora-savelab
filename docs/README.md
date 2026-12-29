@@ -13,3 +13,5 @@
 - [Public issue template](research-record.md): how to share redacted test results.
 
 - [Headless WillowTree engine](../engines/willowtree-headless/README.md): native .NET build, file inspection and roundtrip protocol.
+
+- [Local UI](local-ui.md): Xbox profile, integrated cloud backup manager, inventory inspection and draft-only plans.

@@ -1,0 +1,181 @@
+"""Local-only SaveLab workspace with a loopback UI, no cloud writes."""
+import argparse
+import hashlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importlib.resources import files
+import json
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import uuid
+import webbrowser
+from datetime import datetime, timezone
+
+from . import ui_cloud, headless
+from .offline import inspect_file, verify_export, atom_path, ValidationError, hash_file
+
+MAX_SAVE = 16 * 1024 * 1024
+
+
+class Workspace:
+    def __init__(self, root: Path, engine: Path):
+        self.root = root.expanduser().resolve()
+        self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        self.engine = engine.expanduser().resolve()
+        for name in ('local', 'exports', 'drafts'):
+            self.root.joinpath(name).mkdir(mode=0o700, exist_ok=True)
+
+    def entries(self):
+        result = {}
+        for p in self.root.glob('local/*/original.sav'):
+            if p.is_symlink() or p.parent.is_symlink(): continue
+            try:
+                name = (p.parent / 'name.txt').read_text()[:100]
+                result[p.parent.name] = (p, name, None, 'Local import')
+            except OSError:
+                continue
+        for m in self.root.glob('exports/*/*/export_manifest.json'):
+            if any(p.is_symlink() for p in (m, m.parent, m.parent.parent)): continue
+            try:
+                if m.stat().st_size > MAX_SAVE: continue
+                data = json.loads(m.read_text())
+                if data.get('status') != 'exported': continue
+                for blob in data.get('blobs', []):
+                    for atom in blob.get('atoms', []):
+                        p = atom_path(m.parent, atom.get('raw_relative_path'))
+                        key = hashlib.sha256(str(p.relative_to(self.root)).encode()).hexdigest()[:32]
+                        result[key] = (p, atom.get('atom_name') or 'Cloud payload', m.parent, data.get('title_name') or 'Cloud backup')
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                continue
+        return result
+
+    def library(self):
+        result = []
+        for key, (p, name, backup, source) in self.entries().items():
+            try:
+                st = p.stat()
+                result.append({'id': key, 'name': str(name)[:100], 'source': str(source)[:100], 'kind': 'cloud' if backup else 'local', 'bytes': st.st_size, 'time': datetime.fromtimestamp(st.st_mtime, timezone.utc).isoformat()})
+            except OSError: continue
+        return sorted(result, key=lambda x: x['time'], reverse=True)
+
+    def entry(self, key):
+        data = self.entries().get(key)
+        if not data: raise ValidationError('Save not found in this workspace.')
+        p, name, backup, source = data
+        if not p.resolve().is_relative_to(self.root): raise ValidationError('Invalid workspace path.')
+        if backup and not verify_export(backup)['ok']: raise ValidationError('Cloud backup integrity check failed.')
+        return p, name, backup, source
+
+    def import_save(self, name, data):
+        if not data or len(data) > MAX_SAVE: raise ValidationError('Choose a save file up to 16 MiB.')
+        key = uuid.uuid4().hex
+        dest = self.root / 'local' / key
+        dest.mkdir(mode=0o700)
+        name = Path(name.replace('\\', '/')).name[:100] or 'Savegame'
+        (dest / 'name.txt').write_text(name, encoding='utf-8')
+        p = dest / 'original.sav'
+        with p.open('xb') as f: f.write(data)
+        p.chmod(0o600)
+        return key
+
+    def inspect(self, key, action='inspect'):
+        p, _, backup, _ = self.entry(key)
+        info = inspect_file(p)
+        response = {'info': info, 'verifiedBackup': bool(backup), 'parsed': None, 'note': None}
+        if not info['signature_hint'].startswith('WSG'):
+            response['note'] = 'Unknown or wrapped format. Raw WSG is required for the headless engine.'
+            return response
+        try:
+            cmd = headless.command_for(action, p, self.engine)
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30, check=False)
+            if proc.returncode not in ((0, 1) if action == 'roundtrip' else (0,)):
+                raise ValidationError('Engine could not parse this WSG variant.')
+            response['parsed'] = json.loads(proc.stdout)
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            response['note'] = 'Headless engine unavailable or format unsupported. Build .NET 10 engine and check its path.'
+        return response
+
+    def draft(self, key, body):
+        p, _, _, _ = self.entry(key)
+        result = self.inspect(key)['parsed']
+        if not result: raise ValidationError('Parse the save successfully before planning an edit.')
+        kind = body.get('kind')
+        index = body.get('index')
+        if kind not in ('weapons', 'items', 'bank') or type(index) is not int or not 0 <= index < len(result.get(kind, [])):
+            raise ValidationError('Select a valid inventory record.')
+        fields = body.get('fields')
+        if not isinstance(fields, dict) or not fields or set(fields) - {'level', 'quality'} or any(type(v) is not int or not 0 <= v <= 32767 for v in fields.values()):
+            raise ValidationError('Draft level/quality must be nonnegative integers within 16-bit bounds.')
+        original = result[kind][index]
+        draft = {'schemaVersion': 1, 'state': 'draft-only', 'sourceSha256': hash_file(p)[0], 'kind': kind, 'index': index, 'before': {k: original.get(k) for k in fields}, 'proposed': fields}
+        target = self.root / 'drafts' / (uuid.uuid4().hex + '.json')
+        with target.open('x') as f: json.dump(draft, f, indent=2)
+        target.chmod(0o600)
+        return draft
+
+
+def handler(workspace, token):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *_): pass
+        def allowed_host(self):
+            return self.headers.get('Host') == f'127.0.0.1:{self.server.server_port}'
+        def send(self, code, payload, content_type='application/json'):
+            if not isinstance(payload, bytes): payload = json.dumps(payload).encode()
+            self.send_response(code)
+            self.send_header('Content-Type', content_type)
+            self.send_header('Content-Length', str(len(payload)))
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('X-Content-Type-Options', 'nosniff')
+            self.send_header('Referrer-Policy', 'no-referrer')
+            self.send_header('Content-Security-Policy', "default-src 'self'; img-src 'self' https://*.xboxlive.com https://*.xbox.com; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; connect-src 'self'")
+            self.end_headers(); self.wfile.write(payload)
+        def authorized(self):
+            return self.allowed_host() and secrets.compare_digest(self.headers.get('X-Pandora-Token', ''), token) and self.headers.get('Origin', f'http://127.0.0.1:{self.server.server_port}') == f'http://127.0.0.1:{self.server.server_port}'
+        def do_GET(self):
+            if not self.allowed_host(): return self.send(403, {'error': 'Invalid host.'})
+            static = {'/': ('index.html', 'text/html; charset=utf-8'), '/style.css': ('style.css', 'text/css; charset=utf-8'), '/app.js': ('app.js', 'text/javascript; charset=utf-8')}
+            if self.path in static:
+                name, mime = static[self.path]
+                data = files('pandora_savelab').joinpath('web', name).read_bytes()
+                if self.path == '/': data = data.replace(b'__LOCAL_TOKEN__', token.encode())
+                return self.send(200, data, mime)
+            if not self.authorized(): return self.send(403, {'error': 'Local session required.'})
+            if self.path == '/api/library': return self.send(200, {'saves': workspace.library(), 'account': ui_cloud.status(), 'engine': workspace.engine.is_file()})
+            return self.send(404, {'error': 'Not found.'})
+        def do_POST(self):
+            if not self.authorized(): return self.send(403, {'error': 'Local session required.'})
+            try:
+                size = int(self.headers.get('Content-Length', 0))
+                if not 0 <= size <= MAX_SAVE: raise ValidationError('Request too large.')
+                data = self.rfile.read(size)
+                if self.path == '/api/import':
+                    return self.send(200, {'id': workspace.import_save(self.headers.get('X-File-Name', 'save.sav'), data)})
+                if size > 65536: raise ValidationError('Request too large.')
+                body = json.loads(data or b'{}')
+                if not isinstance(body, dict): raise ValidationError('Invalid request.')
+                if self.path == '/api/profile': result = ui_cloud.profile()
+                elif self.path == '/api/titles': result = ui_cloud.list_titles()
+                elif self.path == '/api/export':
+                    root = workspace.root / 'exports' / uuid.uuid4().hex; root.mkdir(mode=0o700)
+                    result = {'status': ui_cloud.export(str(body.get('id', '')), root)}
+                elif self.path == '/api/inspect': result = workspace.inspect(body.get('id'))
+                elif self.path == '/api/roundtrip': result = workspace.inspect(body.get('id'), 'roundtrip')
+                elif self.path == '/api/draft': result = workspace.draft(body.get('id'), body)
+                else: return self.send(404, {'error': 'Not found.'})
+                return self.send(200, result)
+            except ValidationError as exc: return self.send(400, {'error': str(exc)})
+            except Exception: return self.send(400, {'error': 'Operation failed. Check local setup, session or service permissions; no retry made.'})
+    return Handler
+
+
+def serve(root: Path, engine: Path, port: int = 0, open_browser: bool = True):
+    workspace = Workspace(root, engine)
+    server = ThreadingHTTPServer(('127.0.0.1', port), handler(workspace, secrets.token_urlsafe(32)))
+    url = f'http://127.0.0.1:{server.server_port}/'
+    print(f'Pandora local workspace: {url}', flush=True)
+    if open_browser: webbrowser.open(url)
+    try: server.serve_forever()
+    except KeyboardInterrupt: pass
+    finally: server.server_close()
+    return 0

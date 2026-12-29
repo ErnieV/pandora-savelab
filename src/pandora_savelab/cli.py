@@ -34,12 +34,20 @@ def parser() -> argparse.ArgumentParser:
         command = sub.add_parser(name, help='run the separately built GPL parser locally')
         command.add_argument('save', type=Path)
         command.add_argument('--engine', type=Path, required=True)
+    ui = sub.add_parser("ui", help="open local save manager and inventory workspace")
+    ui.add_argument("--workspace", type=Path, default=Path.home()/".pandora-savelab")
+    ui.add_argument("--engine", type=Path, default=Path("engines/willowtree-headless/bin/Release/net10.0/WillowTree.Headless.dll"))
+    ui.add_argument("--port", type=int, default=0)
+    ui.add_argument("--no-browser", action="store_true")
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == "ui":
+            from .ui import serve
+            return serve(args.workspace, args.engine, args.port, not args.no_browser)
         if args.command in ("headless-inspect", "headless-roundtrip"):
             return headless.run(args.command.removeprefix("headless-"), args.save, args.engine)
         if args.command == "cloud-login":

@@ -19,3 +19,6 @@ pandora = "pandora_savelab.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+pandora_savelab = ["web/*.html", "web/*.css", "web/*.js"]
