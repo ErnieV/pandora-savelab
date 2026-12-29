@@ -62,6 +62,8 @@ Follow [first run](first-run.md) and [WillowTree handoff](willowtree-integration
 
 ## PS-02 — contract first, not a generic serializer
 
+See [PS-02 implementation status and contract v1](ps02-status.md) for implemented identity/capability types, tests and deferred native mutation contracts.
+
 Keep `editor_engine.py` as a versioned gateway to separate native engines and `editor_model.py` as a lossy display projection only. Proposed new modules: `gear_contract.py` (data classes and validation), `gear_plans.py` (plan lifecycle), `armory.py` (private collection) and `gear_transactions.py` (only after G2). The native executable owns all parsing and serialization; no generic UI-to-save converter. Maintain existing inspect/roundtrip routes, draft-only routes and compatibility.
 
 Proposed types (not current API):

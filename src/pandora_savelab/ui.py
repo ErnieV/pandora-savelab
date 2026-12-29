@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from . import ui_cloud
 from .editor_engine import select_adapter, EngineConfig
 from .editor_model import editor_catalog, preview_model
+from .gear_contract import inspection_contract
 from .local_catalog import part_texts
 from .weapon_cards import catalog as recipe_catalog, recipe_card, local_card_texts, attach_part_texts
 from .offline import inspect_file, verify_export, atom_path, ValidationError, hash_file
@@ -96,7 +97,9 @@ class Workspace:
         try:
             native = adapter.inspect(p, action)
             if action == 'inspect':
-                response['view'] = adapter.project(native)
+                view = adapter.project(native)
+                view['contract'] = inspection_contract(adapter.contract_identity(), key, hash_file(p)[0], view)
+                response['view'] = view
                 imported = {}
                 try:
                     imported = part_texts(self.root, response['view'])
