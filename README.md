@@ -26,7 +26,7 @@ WillowTree is the first editing backend. A [standalone GPL headless .NET 10 engi
 
 The [local UI](docs/local-ui.md) brings the save library, Xbox gamerpic lookup, raw cloud export and inventory inspector into a single loopback workspace. Edit plans are local drafts; binary save editing is not enabled.
 
-The [weapon recipe catalog](docs/weapon-recipes.md) lists documented hybrids, edition warnings, PC-mod research and god-roll references in the UI. No executable presets or Xbox compatibility are claimed.
+The [weapon recipe catalog](docs/weapon-recipes.md) lists documented hybrids, edition warnings, PC-mod research and god-roll references in the UI. The compact original weapon cards and Add weapon workflow cover all four games; sample additions work in memory, real saves only produce non-executable addition plans. No executable presets or Xbox compatibility are claimed.
 
 The [universal editor design](docs/universal-editor.md) now uses a shared view model across BL1, BL2, The Pre-Sequel, and BL3. BL1 is wired; optional BL3 character/profile and BL2 bridge integration candidates require external setup and verification. TPS remains preview-only. See [native engine setup](docs/native-engines.md).
 

@@ -1,21 +1,22 @@
-# Future local weapon workshop
+# Simple weapon addition
 
-Native workshop not implemented. First use the [external WillowTree handoff](willowtree-integration.md) to test whether its existing editor can handle the actual console payload. Build the native workshop only after the format is understood.
+The priority is a fast, consistent inventory workflow, not a 3D workshop or a reproduction of game UI.
 
-The [weapon recipe research catalog](weapon-recipes.md) is available in the local UI now, but does not generate or apply parts.
+1. Open a character backup in the save manager.
+2. Select **Add weapon**. The catalog defaults to the character's game.
+3. Search a named weapon or hybrid, inspect its compact loot card, and choose a desired level.
+4. Add it to the backpack in sample mode; for real saves, save a non-executable local addition plan until verified native insertion is possible.
 
-## User workflow
+## Cards and evidence
 
-Open a verified backup, select a character, browse inventory or bank, inspect a selected item and its observed attributes, optionally construct a local proposed item from known compatible game IDs, review the exact planned changes, and export a separate working-copy file.
+All four games use the same original card design with game name, rarity accent, generic illustration, level, type, observed damage, accuracy, fire rate, reload and magazine fields. Game-specific fields such as OP or Mayhem level may appear when available. Unknown values stay blank (—); raw quality is not automatically rarity. Synthetic stats are explicitly labeled. Cards for catalog references do not claim calculated stats. No 3D models, copied game UI, original game artwork or extracted parts are bundled.
 
-## Model (conceptual)
+## Next implementation gate
 
-- Character: format revision, character identifier, level, inventory, bank, equipment.
-- Item: type reference, grade/rarity, required level, part references, manufacturer, quantities and unknown fields.
-- Validation: ranges and slot constraints derived from verified format evidence; no guessed IDs or unsupported asset references.
-- Edit plan: add, duplicate, replace or remove local item records; explicit before/after diff with reversible operation list.
-- Import/export: own save material and synthetic examples only. Do not bundle extracted artwork, proprietary item databases or game binaries.
+- Resolve the selected reference to complete, edition-specific native item definitions and all required parts using verified evidence.
+- Validate level and compatibility; show a concise before/after inventory diff.
+- Serialize only a separate local working copy, preserve unknown fields, reparse and compare unrelated save content.
+- Verify that the item survives a real game restart before marking insertion supported.
+- Keep restoration/cloud writes independently gated.
 
-Start with ordinary valid items and a non-destructive copy. An experimental item that cannot be validated must be clearly flagged and remain offline. No upload integration until the separate restoration gate is passed.
-
-The new [headless engine](../engines/willowtree-headless/README.md) emits a versioned JSON inventory view with part references and numeric properties; the future UI can consume that through the separate executable without linking GPL code into the MIT application. Do not edit actual inventory until real roundtrip tests pass.
+The existing [headless engine](../engines/willowtree-headless/README.md) emits a versioned JSON inventory view. The optional BL2/BL3 adapters are experimental; TPS is sample-only. A plan with symbolic names is not a usable item or a modified save. See [recipe evidence](weapon-recipes.md) and [native engine setup](native-engines.md).

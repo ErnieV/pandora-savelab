@@ -5,6 +5,7 @@ and do not imply legal game limits, working parsers, or console support.
 """
 from copy import deepcopy
 from .offline import ValidationError
+from .weapon_cards import card_model
 
 SCHEMA_VERSION = 1
 GROUPS = ('weapons', 'items', 'bank', 'sharedBank', 'lostLoot', 'inventory')
@@ -75,7 +76,8 @@ def normalize_bl1(native):
             records.append({'ref': {'document': 'character', 'container': group, 'nativeIndex': index},
                             'name': next((p for p in parts if p and p != 'None'), None) or f'Record {index + 1}',
                             'parts': [{'label': f'Reference {i + 1}', 'reference': p} for i, p in enumerate(parts)],
-                            'attributes': {k: record.get(k) for k in ('level', 'quality')}})
+                            'attributes': {k: record.get(k) for k in ('level', 'quality')},
+                            'card': card_model(record, group)})
         result['containers'][group] = records
     return result
 
@@ -122,7 +124,8 @@ def normalize_external(native, game):
                          'parts': record.get('parts', []),
                          'attributes': record.get('attributes', {}),
                          'serialDecoded': record.get('serialDecoded', False),
-                         'partsDecoded': record.get('partsDecoded', False)})
+                         'partsDecoded': record.get('partsDecoded', False),
+                         'card': card_model(record.get('attributes', {}), group)})
         result['containers'][group] = rows
     return result
 
@@ -142,14 +145,19 @@ def preview_model(game):
                                       'sharedBank': ['Sample shared rifle'],
                                       'lostLoot': ['Sample lost item']}[group]):
             attrs = {'level': 12 - index, 'quality': 3, 'opLevel': 0, 'mayhemLevel': 0,
-                     'manufacturer': 'Synthetic maker', 'rarity': 'Sample tier', 'anointment': 'Sample modifier'}
+                     'manufacturer': 'Sample maker', 'rarity': 'legendary' if index == 0 else 'rare', 'anointment': 'Sample modifier'}
+            weapon_type = 'Assault rifle' if group == 'weapons' and index == 0 else 'Launcher' if group == 'weapons' else None
+            card_attrs = dict(attrs)
+            if weapon_type:
+                card_attrs.update(damage=120 - index*30, accuracy=85, fireRate=5.2, reloadTime=2.1, magazineSize=24)
             is_profile = group in ('sharedBank', 'lostLoot')
             entries.append({'ref': {'document': 'profile' if is_profile else 'character',
                                     'container': group, 'nativeIndex': index},
                             'name': name,
                             'parts': [{'label': 'Example component', 'reference': 'Synthetic.Part.A'},
                                       {'label': 'Example component', 'reference': 'Synthetic.Part.B'}],
-                            'attributes': {f['key']: attrs[f['key']] for f in meta['itemFields']}})
+                            'attributes': {f['key']: attrs[f['key']] for f in meta['itemFields']},
+                            'card': card_model(card_attrs, group, preview=True, weapon_type=weapon_type)})
         model['containers'][group] = entries
     return model
 

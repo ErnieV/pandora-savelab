@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from . import ui_cloud
 from .editor_engine import select_adapter, EngineConfig
 from .editor_model import editor_catalog, preview_model
+from .weapon_cards import catalog as recipe_catalog, recipe_card
 from .offline import inspect_file, verify_export, atom_path, ValidationError, hash_file
 
 MAX_SAVE = 16 * 1024 * 1024
@@ -120,6 +121,32 @@ class Workspace:
         return draft
 
 
+    def recipe_plan(self, key, body):
+        """Research intent only: never convert symbolic recipe names to IDs."""
+        p, _, _, _ = self.entry(key)
+        view = self.inspect(key, format_id=body.get('format', 'auto'))['view']
+        if not view or view.get('preview') or view.get('documentKind') != 'character':
+            raise ValidationError('Open a parsed character save before planning an addition.')
+        recipe = next((r for r in recipe_catalog()['entries'] if r['id'] == body.get('recipeId')), None)
+        if not recipe or recipe['game'] != view['game']['id'] or recipe['status'] not in ('reference', 'documented'):
+            raise ValidationError('Recipe is not a same-game documented reference.')
+        level = body.get('level')
+        if type(level) is not int or not 1 <= level <= 32767:
+            raise ValidationError('Choose a positive desired level; actual game limits are not yet validated.')
+        digest = hash_file(p)[0]
+        if view.get('sourceSha256') != digest:
+            raise ValidationError('Original changed or source hash was not verified.')
+        intent = {'schemaVersion': 1, 'state': 'unresolved-recipe-intent', 'game': recipe['game'],
+                  'sourceSha256': digest, 'formatSelection': body.get('format', 'auto'),
+                  'recipeId': recipe['id'], 'name': recipe['name'], 'desiredLevel': level,
+                  'destination': 'backpack', 'sources': recipe['sources'],
+                  'executable': False, 'compatibilityVerified': False}
+        target = self.root / 'drafts' / (uuid.uuid4().hex + '.json')
+        with target.open('x') as f: json.dump(intent, f, indent=2)
+        target.chmod(0o600)
+        return intent
+
+
 def handler(workspace, token):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_): pass
@@ -148,7 +175,9 @@ def handler(workspace, token):
             if not self.authorized(): return self.send(403, {'error': 'Local session required.'})
             if self.path == '/api/editor-catalog': return self.send(200, editor_catalog())
             if self.path == '/api/recipes':
-                return self.send(200, files('pandora_savelab').joinpath('web', 'recipes.json').read_bytes())
+                data = recipe_catalog()
+                for r in data['entries']: r['card'] = recipe_card(r)
+                return self.send(200, data)
             if self.path == '/api/library': return self.send(200, {'saves': workspace.library(), 'account': ui_cloud.status(), 'engine': workspace.engine.is_file(), 'externalEngines': workspace.config.available()})
             return self.send(404, {'error': 'Not found.'})
         def do_POST(self):
@@ -170,6 +199,7 @@ def handler(workspace, token):
                     result = {'status': ui_cloud.export(str(body.get('id', '')), root)}
                 elif self.path == '/api/inspect': result = workspace.inspect(body.get('id'), format_id=body.get('format', 'auto'))
                 elif self.path == '/api/roundtrip': result = workspace.inspect(body.get('id'), 'roundtrip', body.get('format', 'auto'))
+                elif self.path == '/api/recipe-plan': result = workspace.recipe_plan(body.get('id'), body)
                 elif self.path == '/api/draft': result = workspace.draft(body.get('id'), body)
                 else: return self.send(404, {'error': 'Not found.'})
                 return self.send(200, result)

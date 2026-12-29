@@ -14,7 +14,10 @@
         "https://www.lootlemon.com/weapon/ogre-bl1",
         "https://www.lootlemon.com/weapon/ajaxs-spear-bl1"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": "Assault rifle",
+      "rarity": null
     },
     {
       "id": "nemesis-invader",
@@ -29,7 +32,10 @@
         "https://www.lootlemon.com/weapon/nemesis-bl1",
         "https://www.lootlemon.com/weapon/invader-bl1"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": "Pistol",
+      "rarity": null
     },
     {
       "id": "cyclops-power",
@@ -43,7 +49,10 @@
       "sources": [
         "https://www.lootlemon.com/weapon/cyclops-bl1"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": "Sniper",
+      "rarity": null
     },
     {
       "id": "reavers-penetrator",
@@ -58,7 +67,10 @@
         "https://www.lootlemon.com/weapon/reavers-edge-bl1",
         "https://www.lootlemon.com/weapon/penetrator-bl1"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": "Sniper",
+      "rarity": null
     },
     {
       "id": "boom-fire",
@@ -73,7 +85,10 @@
         "https://www.lootlemon.com/weapon/boom-stick-bl1",
         "https://www.lootlemon.com/weapon/friendly-fire-bl1"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": "Shotgun",
+      "rarity": null
     },
     {
       "id": "dove-hornet",
@@ -88,7 +103,10 @@
         "https://www.lootlemon.com/weapon/hornet-bl1",
         "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": "Pistol",
+      "rarity": null
     },
     {
       "id": "knoxx-gold-gemini",
@@ -102,7 +120,10 @@
       "sources": [
         "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": null,
+      "rarity": null
     },
     {
       "id": "lady-finger-invader",
@@ -116,7 +137,10 @@
       "sources": [
         "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": null,
+      "rarity": null
     },
     {
       "id": "athenas-wisdom-invader",
@@ -130,7 +154,10 @@
       "sources": [
         "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": null,
+      "rarity": null
     },
     {
       "id": "typhoon-wildcat",
@@ -144,7 +171,10 @@
       "sources": [
         "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": null,
+      "rarity": null
     },
     {
       "id": "chopper-revolution",
@@ -158,7 +188,10 @@
       "sources": [
         "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": null,
+      "rarity": null
     },
     {
       "id": "jackal-bulldog",
@@ -172,7 +205,10 @@
       "sources": [
         "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": null,
+      "rarity": null
     },
     {
       "id": "avenger-guardian",
@@ -186,7 +222,10 @@
       "sources": [
         "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": null,
+      "rarity": null
     },
     {
       "id": "bessie-skullmasher",
@@ -200,7 +239,10 @@
       "sources": [
         "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": null,
+      "rarity": null
     },
     {
       "id": "ogre-godroll",
@@ -214,7 +256,10 @@
       "sources": [
         "https://www.lootlemon.com/weapon/ogre-bl1"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": "Assault rifle",
+      "rarity": "legendary"
     },
     {
       "id": "nemesis-godroll",
@@ -228,7 +273,10 @@
       "sources": [
         "https://www.lootlemon.com/weapon/nemesis-bl1"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": "Pistol",
+      "rarity": "pearlescent"
     },
     {
       "id": "cyclops-godroll",
@@ -242,7 +290,10 @@
       "sources": [
         "https://www.lootlemon.com/weapon/cyclops-bl1"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": "Sniper",
+      "rarity": "legendary"
     },
     {
       "id": "chimera-godroll",
@@ -256,7 +307,112 @@
       "sources": [
         "https://www.lootlemon.com/weapon/chimera-bl1"
       ],
-      "seriesSVerified": false
+      "seriesSVerified": false,
+      "game": "bl1",
+      "weaponType": "Pistol",
+      "rarity": "legendary"
+    },
+    {
+      "game": "bl2",
+      "id": "bl2-harold",
+      "name": "Unkempt Harold",
+      "category": "god-roll",
+      "base": "Unkempt Harold",
+      "donor": null,
+      "slot": "Unmapped",
+      "effect": "Legendary pistol; choose a legal part combination for the desired variant.",
+      "status": "reference",
+      "sources": [
+        "https://www.lootlemon.com/weapon/unkempt-harold-bl2"
+      ],
+      "seriesSVerified": false,
+      "weaponType": "Pistol",
+      "rarity": "legendary"
+    },
+    {
+      "game": "bl2",
+      "id": "bl2-sand-hawk",
+      "name": "Sand Hawk",
+      "category": "god-roll",
+      "base": "Sand Hawk",
+      "donor": null,
+      "slot": "Unmapped",
+      "effect": "Rare SMG; source describes variants and component choices.",
+      "status": "reference",
+      "sources": [
+        "https://www.lootlemon.com/weapon/sand-hawk-bl2"
+      ],
+      "seriesSVerified": false,
+      "weaponType": "SMG",
+      "rarity": "rare"
+    },
+    {
+      "game": "tps",
+      "id": "tps-laser-disker",
+      "name": "Laser Disker",
+      "category": "god-roll",
+      "base": "Laser Disker",
+      "donor": null,
+      "slot": "Unmapped",
+      "effect": "Legendary laser; requires Claptastic Voyage content.",
+      "status": "reference",
+      "sources": [
+        "https://www.lootlemon.com/weapon/laser-disker-tps"
+      ],
+      "seriesSVerified": false,
+      "weaponType": "Laser",
+      "rarity": "legendary"
+    },
+    {
+      "game": "tps",
+      "id": "tps-maggie",
+      "name": "Maggie",
+      "category": "god-roll",
+      "base": "Maggie",
+      "donor": null,
+      "slot": "Unmapped",
+      "effect": "Legendary pistol; refer to the documented part choices.",
+      "status": "reference",
+      "sources": [
+        "https://www.lootlemon.com/weapon/maggie-tps"
+      ],
+      "seriesSVerified": false,
+      "weaponType": "Pistol",
+      "rarity": "legendary"
+    },
+    {
+      "game": "bl3",
+      "id": "bl3-plasma-coil",
+      "name": "Plasma Coil",
+      "category": "god-roll",
+      "base": "Plasma Coil",
+      "donor": null,
+      "slot": "Unmapped",
+      "effect": "Legendary SMG; requires Designer’s Cut content.",
+      "status": "reference",
+      "sources": [
+        "https://www.lootlemon.com/weapon/plasma-coil-bl3"
+      ],
+      "seriesSVerified": false,
+      "weaponType": "SMG",
+      "rarity": "legendary"
+    },
+    {
+      "game": "bl3",
+      "id": "bl3-free-radical",
+      "name": "Free Radical",
+      "category": "god-roll",
+      "base": "Free Radical",
+      "donor": null,
+      "slot": "Unmapped",
+      "effect": "Legendary pistol; refer to documented variants and components.",
+      "status": "reference",
+      "sources": [
+        "https://www.lootlemon.com/weapon/free-radical-pistol-bl3"
+      ],
+      "seriesSVerified": false,
+      "weaponType": "Pistol",
+      "rarity": "legendary"
     }
   ]
 }

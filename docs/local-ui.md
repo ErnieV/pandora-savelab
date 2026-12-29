@@ -31,11 +31,11 @@ It opens a browser automatically; use --no-browser to only print the local URL. 
 
 ## Multi-game preview
 
-Choose Explore sample data, then select Borderlands 1, 2, The Pre-Sequel or 3. The same screens render different fields and containers from the common model. BL3 shows profile-owned bank and lost loot separately. All sample data is synthetic, all preview writes are disabled, and BL1 raw WSG is wired, and optional BL2/BL3 format selectors now invoke the experimental external adapters when configured. See [universal editor](universal-editor.md) and [native engine setup](native-engines.md).
+Choose Explore sample data, then select Borderlands 1, 2, The Pre-Sequel or 3. The same screens render different fields and containers from the common model. BL3 shows profile-owned bank and lost loot separately. All sample data is synthetic, all file writes from previews are disabled (sample additions are in-memory only), and BL1 raw WSG is wired, and optional BL2/BL3 format selectors now invoke the experimental external adapters when configured. See [universal editor](universal-editor.md) and [native engine setup](native-engines.md).
 
 ## Weapon recipes
 
-Open Weapon recipes to search the bundled reference catalog by name or component and filter by evidence type. It is read-only and available without a save or account. Source links open externally only when selected. The recipes cannot be applied to an inventory until exact part IDs and console compatibility are verified. See [recipe research](weapon-recipes.md).
+Choose Add weapon from the inventory or open Weapon recipes. Search the 24 bundled references by name or component, game and evidence type. Select a reference to see its compact original rarity-colored weapon card and choose a desired level. Unknown stats display —; synthetic values are labeled. In sample mode, add to the temporary example inventory. On a parsed matching character save, Save addition plan creates private, non-executable JSON only. No binary save is written. Warning/mod-only entries cannot be planned. Source links open externally only when selected. See [recipe research](weapon-recipes.md).
 
 ## Xbox profile and cloud
 

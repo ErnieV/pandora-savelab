@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add original compact weapon cards, 24 game-filtered source-linked references, sample inventory additions and non-executable addition plans for parsed characters. No game art, stat guesses or native save writes.
+
 - Add optional pinned BL3 character/profile worker and native inspection/roundtrip selectors, separate experimental Gibbed BL2 bridge, external-engine setup and fixture CI. No native runtime success or Xbox compatibility asserted.
 
 - Add source-level research, a shared game editor view model, BL1 inspection adapter, game-dependent fields/containers and read-only synthetic BL2/TPS/BL3 previews. No new native parsers or save writes.

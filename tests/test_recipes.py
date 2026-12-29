@@ -9,8 +9,9 @@ class RecipeTests(unittest.TestCase):
         catalog = json.loads(files('pandora_savelab').joinpath('web', 'recipes.json').read_text())
         self.assertEqual(catalog['schemaVersion'], 1)
         entries = catalog['entries']
-        self.assertEqual(len(entries), 18)
+        self.assertEqual(len(entries), 24)
         self.assertEqual(len({r['id'] for r in entries}), len(entries))
+        self.assertEqual({game: sum(r['game'] == game for r in entries) for game in ('bl1','bl2','tps','bl3')}, {'bl1':18,'bl2':2,'tps':2,'bl3':2})
         self.assertEqual(sum(r['status'] == 'documented' for r in entries), 5)
         for recipe in entries:
             self.assertFalse(recipe['seriesSVerified'])

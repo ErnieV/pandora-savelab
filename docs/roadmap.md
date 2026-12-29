@@ -59,15 +59,16 @@ Only proceed if supported and permitted write access is confirmed. Never force a
 
 **Exit criterion:** independently verified, repeatable restoration with no unrelated data loss. If it cannot be established, the project remains a read-only backup and offline analysis tool.
 
-### Phase 5 — Optional weapon workshop
+### Phase 5 — Simple weapon addition
 
 - [x] Local save manager and inventory inspector with synthetic preview and draft-only edit plans.
 - [x] Shared presentation model and game-specific field descriptors with BL1 adapter and synthetic BL2/TPS/BL3 samples.
 - [x] Pin BL3 and BL2 upstream references, implement opt-in BL3 worker and BL2 bridge/routing, add synthetic tests.
 - [ ] Verify native BL3 smoke, complete compatible Gibbed dependencies and test native bridge, add TPS. See [native setup](native-engines.md).
 
-- [ ] Local character and inventory browser.
-- [ ] Search and filter items by their game properties.
+- [x] Local character and inventory browser with simple rarity-accented weapon cards.
+- [x] Game-filtered reference catalog, desired level, sample additions and real-save symbolic intent.
+- [ ] Resolve complete native item IDs and add validated weapons to a disposable local copy.
 - [ ] Validate compatible game-item combinations and level requirements.
 - [ ] Export proposed changes and review them before applying them locally.
 - [ ] Keep cloud functionality disabled by default.
