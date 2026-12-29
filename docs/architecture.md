@@ -5,6 +5,7 @@
 - cli.py: command parsing, dispatch and exit status.
 - cloud.py: optional subprocess wrapper around the pinned upstream CLI; fixed actions (login, Borderlands listing, exact-ID raw export); no write or generic network command.
 - offline.py: streamed SHA-256, local v1 export verification, signature hints and binary comparison.
+- willowtree.py: verified file handoff and review for a separately installed WillowTree editor; no GPL source bundled.
 - upstream_helpers.py: MIT pure functions from LoozyEditor.
 - tests/: synthetic regression fixtures, no network.
 

@@ -9,3 +9,5 @@
 - Pin and audit upstream revisions; preserve third-party licenses and notices when copying code.
 - Do not claim live access, compatibility or successful restoration without evidence.
 - Run `PYTHONPATH=src python -m unittest discover -s tests -v` before committing. Keep implementation, docs and tests in sync.
+
+- Treat WillowTree as the first external backend. Follow docs/willowtree-integration.md; do not merge GPL-derived code into the MIT package without a documented licensing/distribution decision.

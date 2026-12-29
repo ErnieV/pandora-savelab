@@ -28,6 +28,9 @@ The repository has an early beta implementation for other games. It does not lis
 
 ## WillowTree
 
+See [WillowTree integration](willowtree-integration.md) for reviewed source revisions, component mapping and the implemented file-based adapter. The two inspected forks carry GPL-3.0-or-later source headers, so their code is not incorporated in the MIT package.
+
+
 Original Windows C# software and community forks are references for classic PC / Xbox 360 save representations and enhanced-edition analysis. Do not assume the Xbox One edition uses the same container, compression or checksum. Check a current source snapshot and its licenses before incorporating any code or game database. In particular, do not redistribute copyrighted game artwork or extracted proprietary data.
 
 ## Source verification policy

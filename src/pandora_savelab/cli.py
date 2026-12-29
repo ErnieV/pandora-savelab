@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 
-from . import __version__, cloud
+from . import __version__, cloud, willowtree
 from .offline import compare_files, inspect_file, verify_export
 
 
@@ -24,6 +24,12 @@ def parser() -> argparse.ArgumentParser:
     export = sub.add_parser("cloud-export")
     export.add_argument("--title-id", required=True)
     export.add_argument("--out-dir", required=True, type=Path)
+    stage = sub.add_parser('willowtree-stage', help='stage a verified local WSG candidate')
+    stage.add_argument('backup', type=Path)
+    stage.add_argument('--atom', required=True)
+    stage.add_argument('--out-dir', required=True, type=Path)
+    review = sub.add_parser('willowtree-review', help='compare the local edited copy')
+    review.add_argument('directory', type=Path)
     return p
 
 
@@ -36,7 +42,11 @@ def main(argv: list[str] | None = None) -> int:
             return cloud.run("list", probe=args.probe)
         if args.command == "cloud-export":
             return cloud.run("export", title_id=args.title_id, out_dir=args.out_dir)
-        if args.command == "inspect":
+        if args.command == "willowtree-stage":
+            report = willowtree.stage(args.backup, args.atom, args.out_dir)
+        elif args.command == "willowtree-review":
+            report = willowtree.review(args.directory)
+        elif args.command == "inspect":
             report = inspect_file(args.path)
         elif args.command == "verify":
             report = verify_export(args.path)

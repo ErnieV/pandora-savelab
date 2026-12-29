@@ -6,6 +6,7 @@ Pandora SaveLab is an independent research tool. It does not redistribute game c
 |---|---|---|---|
 | [Xbox Cloud Save Downloader](https://github.com/ardax12/xbox-cloud-save-downloader/tree/22a115878fec89010f3fd988666d2f5b2bcd273b) | 22a115878fec89010f3fd988666d2f5b2bcd273b | MIT, Arda Günaydın | Optional pinned dependency; invoked through its existing CLI, never imported automatically on offline commands. |
 | [LoozyEditor](https://github.com/Kl3tuS-X/loozy-editor/tree/2128c6c4ac6b867f2875d8b5ecb8252e8c7e142a) | 2128c6c4ac6b867f2875d8b5ecb8252e8c7e142a | MIT, LoozyEditor Contributors | Two pure functions from engine/xbox_cloud/common.py: sha and canonical. Other modules are research references only. |
-| [WillowTree](https://sourceforge.net/projects/willowtree/) | Not pinned | Verify before reuse | Reference only; no WillowTree code or data vendored. |
+| [WillowTree Enhanced fork](https://github.com/Nicolas-Constanty/WillowTreeBLDEnhanced/tree/8382be2368de2fc7119707d7ae5e856965912eee) | 8382be2368de2fc7119707d7ae5e856965912eee | GPL-3.0-or-later parser source header | External user-installed editor; no code or binary bundled. |
+| [WillowTree community fork](https://github.com/LiquidDeath911/WillowTree/tree/370aefa969bcb802130121f7a1517487a5dcd9a6) | 370aefa969bcb802130121f7a1517487a5dcd9a6 | GPL-3.0-or-later parser and gear plugin headers | External candidate, no code or binary bundled. |
 
 Exact license texts are preserved in third_party/. The main project license covers original project code, not third-party trademarks and data. Upstream transitive dependencies must be reviewed separately.

@@ -1,6 +1,6 @@
 # Future local weapon workshop
 
-Not implemented. Build only after the actual console save format is understood.
+Native workshop not implemented. First use the [external WillowTree handoff](willowtree-integration.md) to test whether its existing editor can handle the actual console payload. Build the native workshop only after the format is understood.
 
 ## User workflow
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add verified WillowTree staging and local edit review commands, seven synthetic tests, explicit upstream revision and GPL boundary documentation.
+
 ## 0.1.0 — research bootstrap
 
 - Research roadmap, pinned upstream references, notices and security guidance.

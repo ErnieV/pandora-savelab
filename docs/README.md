@@ -8,5 +8,6 @@
 - [Compatibility](compatibility.md): target editions and evidence matrix.
 - [Security and privacy](security.md): account, cloud, public repo and data-handling rules.
 - [Testing](testing.md): offline regression and future controlled tests.
+- [WillowTree integration](willowtree-integration.md): external editor handoff, GPL boundary and headless backend roadmap.
 - [Weapon workshop](weapon-workshop.md): future local item editing design.
 - [Public issue template](research-record.md): how to share redacted test results.

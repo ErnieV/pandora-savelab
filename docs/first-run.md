@@ -69,3 +69,7 @@ Verify checks local consistency, unique payload hashes, declared sizes and recor
 ## 5. Report results
 
 Share a redacted result using [the research record](research-record.md). Do not share screenshots of login codes or full upstream logs. Never upload real save data to public GitHub. Phase 1 is complete only after a real console save is exported and verified more than once.
+
+## 6. WillowTree handoff
+
+After verification, follow [the WillowTree integration guide](willowtree-integration.md) to stage a candidate WSG atom in a private directory and compare a local edited copy. This does not require or implement cloud writes.

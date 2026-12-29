@@ -20,6 +20,8 @@ python -m unittest discover -s tests -v
 
 For user-authorized read-only cloud experiments, see [the Mac setup and test guide](docs/first-run.md). The optional `cloud` extra pins the upstream downloader; install it only after review. Local tools require no credentials or third-party dependencies.
 
+WillowTree is the intended first external editing backend; [the verified file handoff](docs/willowtree-integration.md) is now implemented.
+
 See [documentation index](docs/README.md), [roadmap](docs/roadmap.md) and [contributor / agent guidance](AGENTS.md).
 
 ## Project goals
@@ -154,6 +156,8 @@ pandora cloud-export --title-id ID --out-dir NEW_DIRECTORY
 pandora verify BACKUP     # verify upstream-exported atom hashes offline
 pandora inspect FILE      # offline signature/size/hash inspection
 pandora diff A B           # offline binary comparison summary
+pandora willowtree-stage BACKUP --atom raw_atoms/FILE.bin --out-dir NEW_DIRECTORY
+pandora willowtree-review HANDOFF_DIRECTORY
 ```
 
 Future commands such as `edit` and `restore` require explicit design review and separate acceptance tests.

@@ -26,3 +26,7 @@ inspection_report.json
 *.sav
 *.bin
 *.log
+
+# WillowTree private working data
+handoff.json
+willowtree-*/

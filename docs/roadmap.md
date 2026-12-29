@@ -25,7 +25,9 @@
 
 - [ ] Identify file signatures, wrappers, compression, checksums and byte order.
 - [ ] Compare two saves differing by a single known in-game action.
-- [ ] Test WillowTree compatibility on copies only.
+- [x] Implement and synthetically test a verified WillowTree file handoff.
+- [ ] Test actual WillowTree compatibility on copies only, prioritizing the Enhanced fork.
+- [ ] Record an unchanged round-trip and one controlled local inventory edit; evaluate a separate GPL-compatible headless backend.
 - [ ] Identify character level, inventory, bank, equipped items and progression fields.
 - [ ] Preserve unknown data and prove an unchanged parse/serialize round-trip.
 - [ ] Document version and platform differences.
