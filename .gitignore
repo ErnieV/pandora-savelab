@@ -36,3 +36,10 @@ willowtree-*/
 **/obj/
 core
 core.*
+
+# Private local catalog and extracted user data
+weapon-catalog.sqlite3*
+weapon-card-texts.json
+.catalog-*.sqlite3*
+local-catalog-inputs/
+local-catalog-manifest.json

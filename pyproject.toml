@@ -16,6 +16,7 @@ cloud = ["xbox-save-harvest @ git+https://github.com/ardax12/xbox-cloud-save-dow
 
 [project.scripts]
 pandora = "pandora_savelab.cli:main"
+pandora-catalog = "pandora_savelab.local_catalog:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

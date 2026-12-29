@@ -11,6 +11,7 @@
 - [WillowTree integration](willowtree-integration.md): external editor handoff, GPL boundary and headless backend roadmap.
 - [Native BL2/BL3 engine setup](native-engines.md): pinned external dependencies, explicit native selectors and smoke tests.
 - [Universal editor design and source audit](universal-editor.md): per-game engines, shared fields, profiles and future write contract.
+- [Private weapon catalog builder](local-catalog.md): pinned source inventory, local import and exact-ID card matching.
 - [Weapon red text and effects](weapon-texts.md): upstream review, private text provider and part-level display.
 - [Weapon recipe research](weapon-recipes.md): searchable hybrid and god-roll catalog with edition caveats.
 - [Weapon workshop](weapon-workshop.md): future local item editing design.

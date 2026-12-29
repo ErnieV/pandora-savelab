@@ -4,6 +4,7 @@ import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 import json
+import sqlite3
 from pathlib import Path
 import re
 import secrets
@@ -15,6 +16,7 @@ from datetime import datetime, timezone
 from . import ui_cloud
 from .editor_engine import select_adapter, EngineConfig
 from .editor_model import editor_catalog, preview_model
+from .local_catalog import part_texts
 from .weapon_cards import catalog as recipe_catalog, recipe_card, local_card_texts, attach_part_texts
 from .offline import inspect_file, verify_export, atom_path, ValidationError, hash_file
 
@@ -95,11 +97,17 @@ class Workspace:
             native = adapter.inspect(p, action)
             if action == 'inspect':
                 response['view'] = adapter.project(native)
+                imported = {}
                 try:
-                    _, part_text = local_card_texts(self.root, recipe_catalog()['entries'])
-                    attach_part_texts(response['view'], part_text)
+                    imported = part_texts(self.root, response['view'])
+                except (ValueError, OSError, sqlite3.Error):
+                    response['note'] = 'Private catalog could not be loaded. Native inspection is unaffected.'
+                try:
+                    _, manual = local_card_texts(self.root, recipe_catalog()['entries'])
+                    imported.update(manual)
                 except (ValueError, OSError):
                     response['note'] = 'Private card text file could not be loaded. Native inspection is unaffected.'
+                attach_part_texts(response['view'], imported)
             response['parsed'] = native
         except ValidationError as exc:
             response['note'] = str(exc)

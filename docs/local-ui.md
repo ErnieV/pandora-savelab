@@ -55,3 +55,5 @@ In Xbox cloud choose Find games. The UI uses upstream discovery against the exis
 The UI API, file import, draft preservation, and session token enforcement are covered by offline tests with synthetic data. JavaScript syntax checked. Actual visual browser execution and macOS/Xbox profile and cloud access remain pending in the current environment. No live credentials have been used. Workspaces contain private information; keep them out of source control and use trusted local files. The engine is separately GPL; the Python UI only launches its CLI and remains MIT.
 
 For red text and special abilities, see [weapon text sources and optional private text overlay](weapon-texts.md).
+
+The optional [private catalog builder](local-catalog.md) indexes authorized local data in SQLite; matching native part texts are displayed during inspection.

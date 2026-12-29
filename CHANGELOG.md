@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add private SQLite catalog builder, ten local source adapters, source hashes and pinned provenance registry, search and exact native-part text matching; no game data dumps bundled.
+
 - Show source-linked special effects on recipe cards, per-component notes for five documented BL1 hybrids, and optional private user-supplied red text matched by recipe or exact same-game native reference. No bundled game localization database.
 
 - Add original compact weapon cards, 24 game-filtered source-linked references, sample inventory additions and non-executable addition plans for parsed characters. No game art, stat guesses or native save writes.

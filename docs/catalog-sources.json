@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-29",
+  "note": "Public provenance inventory, not a download manifest. Supply authorized local copies only. Revisions identify reviewed repository heads; licenses on code do not necessarily cover game-derived data.",
+  "sources": [
+    {
+      "repository": "https://github.com/Nicolas-Constanty/WillowTreeBLDEnhanced",
+      "revision": "8382be2368de2fc7119707d7ae5e856965912eee",
+      "game": "bl1",
+      "files": [
+        {
+          "path": "WillowTree#/Data/titles.ini",
+          "format": "willow-titles",
+          "blob": "97b1cca3523d8a51bd3c2460aec1e3b55ef4d476"
+        },
+        {
+          "path": "WillowTree#/Data/partnames.ini",
+          "format": "willow-partnames",
+          "blob": "d3516252f2206d363cb0411abbaef4f6ddf45ead"
+        },
+        {
+          "path": "WillowTree#/Data/gd_weap_*.txt (one selected local file per manifest entry)",
+          "format": "willow-components",
+          "exampleBlob": "6eb299904c5216d96c216955fb2bca76166e6303"
+        }
+      ],
+      "other": "Component-list sections imported as symbolic keys (not complete native IDs). GPL upstream code remains separate."
+    },
+    {
+      "repository": "https://github.com/L0VE-HATE/gear-calculator-source",
+      "revision": "0927dc445e7ce2535899ff44a672448481babaf6",
+      "game": "bl1",
+      "files": [
+        {
+          "path": "app/web/gearData.json",
+          "format": "gear-calculator",
+          "blob": "dd087a0e0f9ccfdfba36782be50c0bf7e1a849d1"
+        }
+      ],
+      "other": "Component descriptions, numeric modifiers, materials, titles, prefixes. Original code MIT, game-derived data and artwork excluded. No artwork importer."
+    },
+    {
+      "repository": "https://github.com/gibbed/Gibbed.Borderlands2",
+      "revision": "e7afdaf45265024725d55d9d19dfee5ce077ff2b",
+      "game": "bl2",
+      "files": [],
+      "other": "GameInfo native ID/name resources; no complete localization provider verified. Localized-csv can accept an explicitly prepared exact native-reference mapping; no native Gibbed resource adapter yet."
+    },
+    {
+      "repository": "https://github.com/apocalyptech/borderlands2",
+      "revision": "85a2275a221cb8939c07b2b8c4498a3e403d56ac",
+      "game": "tps",
+      "files": [],
+      "other": "BL2/TPS parser and game-specific data, not a verified weapon-text database. No execute/import of upstream Python code."
+    },
+    {
+      "repository": "https://github.com/apocalyptech/bl3-cli-saveedit",
+      "revision": "d459b28a7e88f1a5ae0f16118272d8a5383b8b04",
+      "game": "bl3",
+      "files": [
+        {
+          "path": "bl3save/resources/balance_name_mapping.json.xz",
+          "format": "name-map"
+        },
+        {
+          "path": "bl3save/resources/balance_to_inv_key.json.xz",
+          "format": "json-resource"
+        },
+        {
+          "path": "bl3save/resources/inventoryserialdb.json.xz",
+          "format": "json-resource"
+        }
+      ],
+      "other": "Local compressed resource reader; no serial validation or item-code generation from these imports."
+    },
+    {
+      "repository": "https://github.com/ZakisM/bl3_save_edit",
+      "revision": "6480a3ceba49ad98fe830697a70fbdd98bc10f3f",
+      "game": "bl3",
+      "files": [
+        {
+          "path": "bl3_save_edit_core/game_data/BALANCE_NAME_MAPPING.csv",
+          "format": "bl3-balance-csv",
+          "blob": "a33f88e62a8061bc637b9868bc69eaf81158c631"
+        },
+        {
+          "path": "bl3_save_edit_core/resources/INVENTORY_PARTS_INFO_ALL.csv",
+          "format": "bl3-part-effects",
+          "blob": "f5130ddf6f7ae129d847405a154f1c6f26879e11"
+        },
+        {
+          "path": "bl3_save_edit_core/resources/LOOTLEMON_BL3_ITEMS.csv",
+          "format": "bl3-item-links",
+          "blob": "522d8086381d5fdf9e00de39981613a6d67a88e5"
+        },
+        {
+          "path": "bl3_save_edit_core/resources/INVENTORY_SERIAL_DB.json",
+          "format": "json-resource"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/FromDarkHell/BL3SaveEditor",
+      "revision": "c044e6d6f1fd78b259f2147119fbe2cdbbc7a3ee",
+      "game": "bl3",
+      "files": [
+        {
+          "path": "BL3Tools/GameData/Items/Mappings/part_name_mapping.json",
+          "format": "name-map",
+          "blob": "0029dd7006a80b73f8165fa8f1c6f05770638968"
+        },
+        {
+          "path": "BL3Tools/GameData/Items/Mappings/prefix_name_mapping.json",
+          "format": "name-map"
+        },
+        {
+          "path": "BL3Tools/GameData/Items/Mappings/valid_part_database.json",
+          "format": "json-resource"
+        }
+      ],
+      "other": "GPL code remains separate; no inferred item compatibility."
+    }
+  ],
+  "referenceSites": [
+    {
+      "url": "https://www.lootlemon.com/",
+      "use": "Public source links for red text, unique abilities, combinations and variants; no site scraper or bulk download."
+    },
+    {
+      "url": "https://bl-sdk.github.io/willow1-mod-db/mods/morehybrids/",
+      "use": "Research reference for mod-only and edition-dependent hybrid combinations; no executable mod or console guarantee."
+    }
+  ]
+}
