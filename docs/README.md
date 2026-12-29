@@ -11,3 +11,5 @@
 - [WillowTree integration](willowtree-integration.md): external editor handoff, GPL boundary and headless backend roadmap.
 - [Weapon workshop](weapon-workshop.md): future local item editing design.
 - [Public issue template](research-record.md): how to share redacted test results.
+
+- [Headless WillowTree engine](../engines/willowtree-headless/README.md): native .NET build, file inspection and roundtrip protocol.

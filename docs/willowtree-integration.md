@@ -29,7 +29,7 @@ flowchart TD
     Evidence -. Future only .-> Parser[Separate compatible parser/backend]
 ```
 
-The Python MIT code does not link, bundle or translate GPL WillowTree code. WillowTree runs independently, with files as the interface. Any future extraction or port of GPL functionality should be maintained and distributed under appropriate GPL terms, with its source and notices, and its interaction with proprietary or separately licensed dependencies reviewed. If we decide to merge GPL-derived code into the application rather than keep it separate, revisit the project license and distribution model first.
+The Python MIT code does not link or translate GPL WillowTree code. The repository now includes a separately licensed, independently built [GPL headless engine](../engines/willowtree-headless/README.md); the root MIT license does not apply to it. WillowTree runs independently, with files as the interface. Any future extraction or port of GPL functionality should be maintained and distributed under appropriate GPL terms, with its source and notices, and its interaction with proprietary or separately licensed dependencies reviewed. If we decide to merge GPL-derived code into the application rather than keep it separate, revisit the project license and distribution model first.
 
 ## Actual handoff (implemented)
 
@@ -75,4 +75,8 @@ Review verifies the pristine copy is unchanged and compares the working copy's b
 5. For a macOS-native interface, isolate any Windows Forms and X360 dependencies; test a modern .NET build in CI on synthetic data. Do not promise platform support before tests.
 6. Only implement direct cloud restoration after separate permission and verification gates. Local WillowTree success does not prove a modified save can be restored to Xbox.
 
-No WillowTree executable, copyrighted game asset, or GPL source is vendored in this repo. The handoff has been tested with synthetic data only; the actual editor was not run and neither console save compatibility nor headless parsing is confirmed.
+No WillowTree executable or copyrighted game asset is vendored. The raw WSG parser is now separately included under GPL in engines/willowtree-headless. The handoff has been tested with synthetic data only; the actual editor was not run and neither console save compatibility nor headless parsing is confirmed.
+
+## Headless prototype update
+
+The raw parser has been ported into an independent .NET 10 console target. Linux x64 compilation (zero warnings/errors) and six synthetic tests succeeded. It supports JSON inspection and in-memory no-op roundtrip checks; no edited file or cloud writes. Follow [the native SDK setup guide](../engines/willowtree-headless/README.md). Mac CI is configured but results are not yet established.

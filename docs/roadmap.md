@@ -27,7 +27,8 @@
 - [ ] Compare two saves differing by a single known in-game action.
 - [x] Implement and synthetically test a verified WillowTree file handoff.
 - [ ] Test actual WillowTree compatibility on copies only, prioritizing the Enhanced fork.
-- [ ] Record an unchanged round-trip and one controlled local inventory edit; evaluate a separate GPL-compatible headless backend.
+- [x] Compile a separate GPL headless backend and pass independent synthetic no-op roundtrip tests on Linux.
+- [ ] Verify macOS CI and actual GOTY console WSG roundtrip; then test one controlled offline inventory edit.
 - [ ] Identify character level, inventory, bank, equipped items and progression fields.
 - [ ] Preserve unknown data and prove an unchanged parse/serialize round-trip.
 - [ ] Document version and platform differences.

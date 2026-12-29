@@ -1,3 +1,5 @@
+License scope: the Python Pandora SaveLab application and original project material are MIT. The standalone component under engines/willowtree-headless/ is expressly excluded and is GPL-3.0-or-later under its own LICENSE. Third-party notices apply.
+
 MIT License
 
 Copyright (c) 2026 Pandora SaveLab contributors

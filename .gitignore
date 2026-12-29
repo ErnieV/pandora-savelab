@@ -30,3 +30,9 @@ inspection_report.json
 # WillowTree private working data
 handoff.json
 willowtree-*/
+
+# .NET local builds and diagnostic dumps
+**/bin/
+**/obj/
+core
+core.*

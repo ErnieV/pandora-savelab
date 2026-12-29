@@ -15,3 +15,5 @@ Open a verified backup, select a character, browse inventory or bank, inspect a 
 - Import/export: own save material and synthetic examples only. Do not bundle extracted artwork, proprietary item databases or game binaries.
 
 Start with ordinary valid items and a non-destructive copy. An experimental item that cannot be validated must be clearly flagged and remain offline. No upload integration until the separate restoration gate is passed.
+
+The new [headless engine](../engines/willowtree-headless/README.md) emits a versioned JSON inventory view with part references and numeric properties; the future UI can consume that through the separate executable without linking GPL code into the MIT application. Do not edit actual inventory until real roundtrip tests pass.

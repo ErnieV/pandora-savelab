@@ -20,7 +20,7 @@ python -m unittest discover -s tests -v
 
 For user-authorized read-only cloud experiments, see [the Mac setup and test guide](docs/first-run.md). The optional `cloud` extra pins the upstream downloader; install it only after review. Local tools require no credentials or third-party dependencies.
 
-WillowTree is the intended first external editing backend; [the verified file handoff](docs/willowtree-integration.md) is now implemented.
+WillowTree is the first editing backend. A [standalone GPL headless .NET 10 engine](engines/willowtree-headless/README.md) compiles and passes synthetic tests on Linux; native macOS CI and actual console save compatibility remain to be verified. The [file handoff](docs/willowtree-integration.md) is also implemented.
 
 See [documentation index](docs/README.md), [roadmap](docs/roadmap.md) and [contributor / agent guidance](AGENTS.md).
 
@@ -158,6 +158,8 @@ pandora inspect FILE      # offline signature/size/hash inspection
 pandora diff A B           # offline binary comparison summary
 pandora willowtree-stage BACKUP --atom raw_atoms/FILE.bin --out-dir NEW_DIRECTORY
 pandora willowtree-review HANDOFF_DIRECTORY
+pandora headless-inspect FILE --engine PATH_TO_DLL
+pandora headless-roundtrip FILE --engine PATH_TO_DLL
 ```
 
 Future commands such as `edit` and `restore` require explicit design review and separate acceptance tests.
@@ -194,4 +196,4 @@ Contributions to reproducible read-only research, local save format analysis, do
 
 ## License
 
-New Pandora SaveLab code uses MIT. Third-party code retains its own MIT notices in `third_party/`; see [NOTICE.md](NOTICE.md). WillowTree code is not vendored.
+New Pandora SaveLab code uses MIT. Third-party code retains its own MIT notices in `third_party/`; see [NOTICE.md](NOTICE.md). The isolated engines/willowtree-headless component is GPL-3.0-or-later with its own license and original source notices; it is not part of the MIT Python package.

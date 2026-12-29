@@ -1,0 +1,25 @@
+name: Headless WillowTree build and self-tests
+on:
+  push:
+    paths:
+      - 'engines/willowtree-headless/**'
+      - '.github/workflows/headless.yml'
+  pull_request:
+    paths:
+      - 'engines/willowtree-headless/**'
+      - '.github/workflows/headless.yml'
+permissions:
+  contents: read
+jobs:
+  headless:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build engines/willowtree-headless/WillowTree.Headless.csproj -c Release
+      - run: dotnet run --project engines/willowtree-headless/WillowTree.Headless.csproj -c Release --no-build -- self-test

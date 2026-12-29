@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 
-from . import __version__, cloud, willowtree
+from . import __version__, cloud, willowtree, headless
 from .offline import compare_files, inspect_file, verify_export
 
 
@@ -30,12 +30,18 @@ def parser() -> argparse.ArgumentParser:
     stage.add_argument('--out-dir', required=True, type=Path)
     review = sub.add_parser('willowtree-review', help='compare the local edited copy')
     review.add_argument('directory', type=Path)
+    for name in ('headless-inspect', 'headless-roundtrip'):
+        command = sub.add_parser(name, help='run the separately built GPL parser locally')
+        command.add_argument('save', type=Path)
+        command.add_argument('--engine', type=Path, required=True)
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command in ("headless-inspect", "headless-roundtrip"):
+            return headless.run(args.command.removeprefix("headless-"), args.save, args.engine)
         if args.command == "cloud-login":
             return cloud.run("login")
         if args.command == "cloud-list":

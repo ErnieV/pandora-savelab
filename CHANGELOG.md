@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Isolate WillowTree Enhanced raw parser/serializer into standalone GPL .NET 10 executable; add JSON inspect, in-memory roundtrip checks, synthetic fixtures, macOS/Linux/Windows CI and optional Python subprocess adapter.
+
 - Add verified WillowTree staging and local edit review commands, seven synthetic tests, explicit upstream revision and GPL boundary documentation.
 
 ## 0.1.0 — research bootstrap

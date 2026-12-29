@@ -11,3 +11,5 @@
 - Run `PYTHONPATH=src python -m unittest discover -s tests -v` before committing. Keep implementation, docs and tests in sync.
 
 - Treat WillowTree as the first external backend. Follow docs/willowtree-integration.md; do not merge GPL-derived code into the MIT package without a documented licensing/distribution decision.
+
+- Code under engines/willowtree-headless/ is GPL-3.0-or-later (separate executable). Preserve the source headers and corresponding-source obligations. Run its self-test on .NET 10; do not import/link its code into the MIT Python package.
