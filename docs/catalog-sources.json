@@ -119,6 +119,13 @@
         }
       ],
       "other": "GPL code remains separate; no inferred item compatibility."
+    },
+    {
+      "repository": "https://github.com/gibbed/Gibbed.BorderlandsOz",
+      "revision": "9be5c2d368ffee0ac9d7034c393700cc7a71a3ae",
+      "game": "tps",
+      "files": [],
+      "other": "Separate zlib-licensed TPS parser and GameInfo resource provider; no native TPS data adapter or complete localization source yet."
     }
   ],
   "referenceSites": [

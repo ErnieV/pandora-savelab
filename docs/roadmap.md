@@ -64,7 +64,7 @@ Only proceed if supported and permitted write access is confirmed. Never force a
 - [x] Local save manager and inventory inspector with synthetic preview and draft-only edit plans.
 - [x] Shared presentation model and game-specific field descriptors with BL1 adapter and synthetic BL2/TPS/BL3 samples.
 - [x] Pin BL3 and BL2 upstream references, implement opt-in BL3 worker and BL2 bridge/routing, add synthetic tests.
-- [ ] Verify native BL3 smoke, complete compatible Gibbed dependencies and test native bridge, add TPS. See [native setup](native-engines.md).
+- [ ] Verify native BL3 smoke, complete compatible Gibbed dependencies and test native bridge; assess separate pinned Gibbed.BorderlandsOz TPS parser. See [native setup](native-engines.md).
 
 - [x] Local character and inventory browser with simple rarity-accented weapon cards.
 - [x] Game-filtered reference catalog, desired level, sample additions and real-save symbolic intent.
@@ -72,6 +72,8 @@ Only proceed if supported and permitted write access is confirmed. Never force a
 - [ ] Validate compatible game-item combinations and level requirements.
 - [ ] Export proposed changes and review them before applying them locally.
 - [ ] Keep cloud functionality disabled by default.
+
+Shared feature gaps and prioritized acceptance criteria: [cross-game editor audit](editor-feature-audit.md). After the real save feasibility gate, prioritize same-game code exchange and personal armory, validated gear insertion, inventory copy/move/delete and level sync on reviewed working copies; keep UI simple.
 
 No online competitive advantage, achievement manipulation, marketplace integration or public distribution of modified account data is a project goal.
 

@@ -10,6 +10,7 @@
 - [Testing](testing.md): offline regression and future controlled tests.
 - [WillowTree integration](willowtree-integration.md): external editor handoff, GPL boundary and headless backend roadmap.
 - [Native BL2/BL3 engine setup](native-engines.md): pinned external dependencies, explicit native selectors and smoke tests.
+- [Cross-game editor feature gap audit](editor-feature-audit.md): verified upstream functions, TPS source and prioritized missing capabilities.
 - [Universal editor design and source audit](universal-editor.md): per-game engines, shared fields, profiles and future write contract.
 - [Private weapon catalog builder](local-catalog.md): pinned source inventory, local import and exact-ID card matching.
 - [Weapon red text and effects](weapon-texts.md): upstream review, private text provider and part-level display.

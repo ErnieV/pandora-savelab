@@ -6,6 +6,8 @@ the first Series S target; new engines must not delay that feasibility gate.
 
 ## Source-level findings
 
+For the complementary feature comparison and separate zlib Gibbed TPS source (BorderlandsOz), see [cross-game feature gap audit](editor-feature-audit.md). Native TPS integration is not implemented.
+
 The following files were actually read using GitHub's file API. Blob SHAs
 identify the inspected content (not a pinned repository revision). No code
 or asset tables from these new upstream projects have been copied into Pandora.
