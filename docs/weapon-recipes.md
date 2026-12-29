@@ -53,3 +53,5 @@ existing level/quality draft operation remains independent of this catalog.
 Sources are linked for manual inspection, not scraped automatically.
 
 The Add weapon screen filters by game, renders an original card and accepts a desired level. In sample mode it adds a reference to the in-memory inventory. On a parsed real character it saves only an unresolved JSON intent (source hash, recipe ID, desired level and source links), explicitly non-executable. Warning/mod-only recipes and cross-game plans are rejected. No native file is modified.
+
+The card distinguishes source-linked effect summaries and warnings from original red text. Documented BL1 hybrids have component-specific notes. See [weapon text sources and optional private text overlay](weapon-texts.md).

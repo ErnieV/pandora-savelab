@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from . import ui_cloud
 from .editor_engine import select_adapter, EngineConfig
 from .editor_model import editor_catalog, preview_model
-from .weapon_cards import catalog as recipe_catalog, recipe_card
+from .weapon_cards import catalog as recipe_catalog, recipe_card, local_card_texts, attach_part_texts
 from .offline import inspect_file, verify_export, atom_path, ValidationError, hash_file
 
 MAX_SAVE = 16 * 1024 * 1024
@@ -95,6 +95,11 @@ class Workspace:
             native = adapter.inspect(p, action)
             if action == 'inspect':
                 response['view'] = adapter.project(native)
+                try:
+                    _, part_text = local_card_texts(self.root, recipe_catalog()['entries'])
+                    attach_part_texts(response['view'], part_text)
+                except (ValueError, OSError):
+                    response['note'] = 'Private card text file could not be loaded. Native inspection is unaffected.'
             response['parsed'] = native
         except ValidationError as exc:
             response['note'] = str(exc)
@@ -176,7 +181,12 @@ def handler(workspace, token):
             if self.path == '/api/editor-catalog': return self.send(200, editor_catalog())
             if self.path == '/api/recipes':
                 data = recipe_catalog()
-                for r in data['entries']: r['card'] = recipe_card(r)
+                try:
+                    supplied, _ = local_card_texts(workspace.root, data['entries'])
+                except (ValueError, OSError):
+                    supplied = {}
+                    data['textWarning'] = 'Private card text file could not be loaded. Check its documented schema.'
+                for r in data['entries']: r['card'] = recipe_card(r, supplied.get(r['id']))
                 return self.send(200, data)
             if self.path == '/api/library': return self.send(200, {'saves': workspace.library(), 'account': ui_cloud.status(), 'engine': workspace.engine.is_file(), 'externalEngines': workspace.config.available()})
             return self.send(404, {'error': 'Not found.'})

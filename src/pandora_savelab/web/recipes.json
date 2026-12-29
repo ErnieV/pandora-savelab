@@ -17,7 +17,19 @@
       "seriesSVerified": false,
       "game": "bl1",
       "weaponType": "Assault rifle",
-      "rarity": null
+      "rarity": null,
+      "effectDetails": [
+        {
+          "part": "Ajax’s Spear barrel",
+          "effect": "Improves precision and elemental capability relative to a regular high-damage barrel.",
+          "source": "https://www.lootlemon.com/weapon/ogre-bl1"
+        },
+        {
+          "part": "Ogre accessory",
+          "effect": "Increases damage and elemental level relative to a regular explosive accessory.",
+          "source": "https://www.lootlemon.com/weapon/ajaxs-spear-bl1"
+        }
+      ]
     },
     {
       "id": "nemesis-invader",
@@ -35,7 +47,19 @@
       "seriesSVerified": false,
       "game": "bl1",
       "weaponType": "Pistol",
-      "rarity": null
+      "rarity": null,
+      "effectDetails": [
+        {
+          "part": "Nemesis accessory",
+          "effect": "Shock round with a chance of additional corrosive projectiles.",
+          "source": "https://www.lootlemon.com/weapon/nemesis-bl1"
+        },
+        {
+          "part": "Invader sight",
+          "effect": "While aiming, the entire magazine can be fired in one rapid burst.",
+          "source": "https://www.lootlemon.com/weapon/invader-bl1"
+        }
+      ]
     },
     {
       "id": "cyclops-power",
@@ -52,7 +76,19 @@
       "seriesSVerified": false,
       "game": "bl1",
       "weaponType": "Sniper",
-      "rarity": null
+      "rarity": null,
+      "effectDetails": [
+        {
+          "part": "Kyros’ Power accessory",
+          "effect": "Direct health damage can produce homing orbs that restore the shooter’s health.",
+          "source": "https://www.lootlemon.com/weapon/cyclops-bl1"
+        },
+        {
+          "part": "Cyclops sight",
+          "effect": "Identifiable by a 3.2× zoom on this combination.",
+          "source": "https://www.lootlemon.com/weapon/cyclops-bl1"
+        }
+      ]
     },
     {
       "id": "reavers-penetrator",
@@ -70,7 +106,19 @@
       "seriesSVerified": false,
       "game": "bl1",
       "weaponType": "Sniper",
-      "rarity": null
+      "rarity": null,
+      "effectDetails": [
+        {
+          "part": "Reaver’s Edge sight",
+          "effect": "Increases elemental level and magazine capacity, with increased recoil and zoom.",
+          "source": "https://www.lootlemon.com/weapon/penetrator-bl1"
+        },
+        {
+          "part": "Penetrator barrel",
+          "effect": "Enables continuous automatic fire.",
+          "source": "https://www.lootlemon.com/weapon/reavers-edge-bl1"
+        }
+      ]
     },
     {
       "id": "boom-fire",
@@ -88,7 +136,19 @@
       "seriesSVerified": false,
       "game": "bl1",
       "weaponType": "Shotgun",
-      "rarity": null
+      "rarity": null,
+      "effectDetails": [
+        {
+          "part": "Boom Stick barrel",
+          "effect": "Fires an entire magazine of explosive rockets in a burst.",
+          "source": "https://www.lootlemon.com/weapon/friendly-fire-bl1"
+        },
+        {
+          "part": "Friendly Fire accessory",
+          "effect": "Increases elemental level, damage and accuracy compared with a regular incendiary accessory.",
+          "source": "https://www.lootlemon.com/weapon/boom-stick-bl1"
+        }
+      ]
     },
     {
       "id": "dove-hornet",
@@ -320,7 +380,7 @@
       "base": "Unkempt Harold",
       "donor": null,
       "slot": "Unmapped",
-      "effect": "Legendary pistol; choose a legal part combination for the desired variant.",
+      "effect": "Each main projectile generates a horizontal fan of explosive secondary rounds.",
       "status": "reference",
       "sources": [
         "https://www.lootlemon.com/weapon/unkempt-harold-bl2"
@@ -337,7 +397,7 @@
       "base": "Sand Hawk",
       "donor": null,
       "slot": "Unmapped",
-      "effect": "Rare SMG; source describes variants and component choices.",
+      "effect": "Eight slow projectiles travel in a flapping bird formation; aiming activates Dahl burst fire.",
       "status": "reference",
       "sources": [
         "https://www.lootlemon.com/weapon/sand-hawk-bl2"
@@ -354,7 +414,7 @@
       "base": "Laser Disker",
       "donor": null,
       "slot": "Unmapped",
-      "effect": "Legendary laser; requires Claptastic Voyage content.",
+      "effect": "Explosive laser discs, extra damage against airborne enemies, and an explosive thrown reload that shocks nearby targets.",
       "status": "reference",
       "sources": [
         "https://www.lootlemon.com/weapon/laser-disker-tps"
@@ -371,7 +431,7 @@
       "base": "Maggie",
       "donor": null,
       "slot": "Unmapped",
-      "effect": "Legendary pistol; refer to the documented part choices.",
+      "effect": "One round of ammunition produces six closely grouped projectiles.",
       "status": "reference",
       "sources": [
         "https://www.lootlemon.com/weapon/maggie-tps"
@@ -388,7 +448,7 @@
       "base": "Plasma Coil",
       "donor": null,
       "slot": "Unmapped",
-      "effect": "Legendary SMG; requires Designer’s Cut content.",
+      "effect": "After charging, fires sixteen elemental orbs with area damage in a single burst.",
       "status": "reference",
       "sources": [
         "https://www.lootlemon.com/weapon/plasma-coil-bl3"
@@ -405,7 +465,7 @@
       "base": "Free Radical",
       "donor": null,
       "slot": "Unmapped",
-      "effect": "Legendary pistol; refer to documented variants and components.",
+      "effect": "Shock energy orbs create a homing follow-up projectile for each struck target.",
       "status": "reference",
       "sources": [
         "https://www.lootlemon.com/weapon/free-radical-pistol-bl3"

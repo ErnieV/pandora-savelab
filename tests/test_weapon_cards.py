@@ -57,3 +57,35 @@ class CardTests(unittest.TestCase):
                     w.recipe_plan(key, body)
             self.assertEqual(w.entry(key)[0].read_bytes(), data)
             self.assertEqual(len(list((w.root/'drafts').glob('*.json'))), 1)
+
+    def test_private_recipe_and_native_text_are_separate(self):
+        from pandora_savelab.weapon_cards import local_card_texts, attach_part_texts
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            example = {'game': 'bl1', 'edition': 'Synthetic edition', 'locale': 'en',
+                       'source': 'Synthetic test', 'lines': [{'text': 'Example A'}, {'text': 'Example A'}, {'text': 'Example B'}]}
+            path = root/'weapon-card-texts.json'
+            path.write_text(json.dumps({'schemaVersion': 1, 'entries': [{**example, 'recipeId': 'nemesis-invader'}],
+                                        'partEntries': [{**example, 'reference': 'Synthetic.Part.A'}]}))
+            recipes, parts = local_card_texts(root, catalog()['entries'])
+            card = recipe_card(next(r for r in catalog()['entries'] if r['id'] == 'nemesis-invader'), recipes['nemesis-invader'])
+            self.assertEqual(len(card['redText']['lines']), 2)
+            self.assertEqual(len(card['effectDetails']), 2)
+            self.assertEqual(card['redText']['evidence'], 'user-supplied-unverified')
+            bl1 = preview_model('bl1')
+            attach_part_texts(bl1, parts)
+            self.assertEqual(len(bl1['containers']['weapons'][0]['card']['nativeRedTexts'][0]['lines']), 2)
+            bl2 = preview_model('bl2')
+            attach_part_texts(bl2, parts)
+            self.assertNotIn('nativeRedTexts', bl2['containers']['weapons'][0]['card'])
+            path.write_text(json.dumps({'schemaVersion': 1, 'entries': [{**example, 'game': 'bl3', 'recipeId': 'nemesis-invader'}]}))
+            with self.assertRaises(ValueError):
+                local_card_texts(root, catalog()['entries'])
+
+    def test_documented_hybrids_have_component_sources(self):
+        for r in catalog()['entries']:
+            if r['status'] == 'documented':
+                self.assertEqual(len(r['effectDetails']), 2)
+                for detail in r['effectDetails']:
+                    self.assertIn(detail['source'], r['sources'])
+                    self.assertTrue(detail['effect'])

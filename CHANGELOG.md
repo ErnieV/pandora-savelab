@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show source-linked special effects on recipe cards, per-component notes for five documented BL1 hybrids, and optional private user-supplied red text matched by recipe or exact same-game native reference. No bundled game localization database.
+
 - Add original compact weapon cards, 24 game-filtered source-linked references, sample inventory additions and non-executable addition plans for parsed characters. No game art, stat guesses or native save writes.
 
 - Add optional pinned BL3 character/profile worker and native inspection/roundtrip selectors, separate experimental Gibbed BL2 bridge, external-engine setup and fixture CI. No native runtime success or Xbox compatibility asserted.

@@ -40,12 +40,33 @@ function weaponCard(name,attributes,card,game){
  const extra=el('div','weapon-extra');
  for(const [key,label] of [['manufacturer','Manufacturer'],['opLevel','OP requirement'],['mayhemLevel','Mayhem level'],['anointment','Anointment']])if(attributes[key]!=null){const line=el('div','weapon-stat');line.append(el('span','',label),el('strong','',display(attributes[key])));extra.append(line)}
  if(extra.children.length)container.append(extra);
+ if(model.effectSummary||model.nativeRedTexts?.length){
+  const special=el('div','weapon-special');
+  special.append(el('strong','','Special effect / research'));
+  const bundles=model.redText?[model.redText]:(model.nativeRedTexts||[]);
+  if(bundles.length){
+   for(const bundle of bundles){
+   for(const line of bundle.lines){
+    const row=el('div','red-card-line');row.append(el('span','',line.text));
+    if(line.part)row.append(el('small','',line.part));
+    special.append(row)
+   }
+   special.append(el('small','', 'Local text · '+bundle.edition+' · '+bundle.locale+' · '+bundle.source+' · not verified in-game'))
+   }
+  }else special.append(el('small','','Original red text: see reference links or add private local text.'));
+  if(model.effectSummary)special.append(el('p','',model.effectSummary));
+  for(const detail of model.effectDetails||[]){
+   const row=el('div','effect-detail');row.append(el('strong','',detail.part),el('span','',detail.effect));
+   const a=el('a','','Source');a.href=detail.source;a.target='_blank';a.rel='noopener noreferrer';row.append(a);special.append(row)
+  }
+  container.append(special)
+ }
  const evidence=model.evidence==='synthetic'?'Synthetic stats · not game calculations':model.evidence==='reference-only'?'Reference only · exact stats unavailable':'Only observed native fields · unavailable stats shown as —';
  container.append(el('p','card-evidence',evidence));return container
 }
 function renderRecipes(){
  const query=$('recipeSearch').value.toLowerCase(),filter=$('recipeFilter').value,game=$('recipeGame').value,box=$('recipeList');box.replaceChildren();
- const visible=recipes.filter(r=>r.game===game&&(filter==='all'||r.status===filter)&&[r.name,r.base,r.donor,r.slot,r.effect].join(' ').toLowerCase().includes(query));
+ const visible=recipes.filter(r=>r.game===game&&(filter==='all'||r.status===filter)&&[r.name,r.base,r.donor,r.slot,r.effect,...(r.card?.effectDetails||[]).flatMap(d=>[d.part,d.effect]),...(r.card?.redText?.lines||[]).map(l=>l.text)].join(' ').toLowerCase().includes(query));
  if(!visible.some(r=>r.id===recipeSelection))recipeSelection=visible[0]?.id||null;
  $('recipeCount').textContent=visible.length+' weapon references';
  for(const r of visible){const button=el('button','recipe-row'+(r.id===recipeSelection?' selected':''));
@@ -60,7 +81,7 @@ function renderRecipeDetail(r){
  const matching=state.data?.game.id===r.game, preview=matching&&state.example, parsed=matching&&!state.example&&state.data?.documentKind==='character'&&state.selected;
  const usable=['documented','reference'].includes(r.status);
  const level=el('input');level.type='number';level.min='1';level.max='32767';level.value=matching&&Number.isInteger(state.data.character.level)&&state.data.character.level>0?state.data.character.level:1;
- const card=weaponCard(r.name,{level:null},r.card,r.game);box.append(card,el('p','',r.effect));
+ const card=weaponCard(r.name,{level:null},r.card,r.game);box.append(card);
  if(r.donor)box.append(el('p','small',r.base+' + '+r.donor+' · '+r.slot));
  const links=el('div','recipe-links');for(const [i,url] of r.sources.entries()){const a=el('a','',r.sources.length===1?'Source':'Source '+(i+1));a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}box.append(links)
  const label=el('label','recipe-level','Desired level');label.append(level);box.append(label);
@@ -79,7 +100,7 @@ function renderRecipeDetail(r){
  box.append(add,el('p','small',!usable?'Edition-warning and PC-mod references cannot be planned.':preview?'Demonstration only: sample inventory resets when switching games.':parsed?'Plan only. Native item IDs and insertion are not verified.':'Open a matching character save or game preview to continue.'));
 }
 async function openRecipes(){
- const r=await api('recipes');recipes=r.entries;
+ const r=await api('recipes');recipes=r.entries;if(r.textWarning)notice(r.textWarning,true);
  if(state.data?.game.id)$('recipeGame').value=state.data.game.id;
  $('recipeContext').textContent=state.data?(state.example?'Sample mode · '+gameNames[state.data.game.id]+' · no file changes.':'Selected save · '+gameNames[state.data.game.id]+' · additions are unresolved plans only.'):'Catalog only · open a character or sample to plan an addition.';
  show($('recipePanel'),true);show($('workspace'),false);show($('cloudPanel'),false);$('recipeNav').classList.add('active');$('libraryNav').classList.remove('active');$('cloudNav').classList.remove('active');renderRecipes()
